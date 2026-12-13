@@ -7,11 +7,11 @@ export function WhyAvina() {
       <div className="mx-auto grid max-w-[1400px] gap-16 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div data-reveal className="lg:sticky lg:top-40">
-            <p className="text-[10px] tracking-[0.38em] text-navy/60 uppercase">Why AVINA Direct</p>
-            <h2 id="why-title" className="mt-5 font-display text-4xl leading-[1.05] font-light text-navy md:text-[3.6rem]">
+            <p data-split="eyebrow" className="text-[10px] tracking-[0.38em] text-navy/60 uppercase">Why AVINA Direct</p>
+            <h2 id="why-title" data-split="heading" className="mt-5 font-display text-4xl leading-[1.05] font-light text-navy md:text-[3.6rem]">
               The manufacturer&apos;s advantage, <em>on your counter.</em>
             </h2>
-            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-navy/65">
+            <p data-split="text" className="mt-6 max-w-md text-[15px] leading-relaxed text-navy/65">
               AVINA DIRECT connects jewellery retailers straight to our workshop — so you buy better, stock smarter and
               reorder without friction.
             </p>

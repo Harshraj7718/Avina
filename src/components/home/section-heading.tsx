@@ -28,9 +28,9 @@ export function SectionHeading({
         className
       )}
     >
-      {eyebrow && <p className="text-[10px] tracking-[0.38em] uppercase opacity-60">{eyebrow}</p>}
-      <h2 className="max-w-3xl font-display text-4xl leading-[1.05] font-light md:text-[3.4rem]">{title}</h2>
-      {text && <p className="max-w-xl text-sm leading-relaxed opacity-65 md:text-[15px]">{text}</p>}
+      {eyebrow && <p data-split="eyebrow" className="text-[10px] tracking-[0.38em] uppercase opacity-60">{eyebrow}</p>}
+      <h2 data-split="heading" className="max-w-3xl font-display text-4xl leading-[1.05] font-light md:text-[3.4rem]">{title}</h2>
+      {text && <p data-split="text" className="max-w-xl text-sm leading-relaxed opacity-65 md:text-[15px]">{text}</p>}
       {link && (
         <Link href={link.href} className="footer-link mt-2 text-[11px] tracking-[0.26em] uppercase">
           {link.label}

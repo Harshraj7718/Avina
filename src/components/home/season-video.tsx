@@ -106,7 +106,7 @@ export function SeasonVideo() {
             className="bg-white px-8 py-12 text-center shadow-[0_30px_60px_-30px_rgba(10,20,40,0.35)] md:px-12 md:py-16 lg:-ml-[30%] lg:px-10 lg:w-[118%] lg:max-w-[520px] lg:shadow-none"
           >
             <p className="font-blush text-[3.2rem] leading-[0.9] text-navy/55 md:text-[3.8rem]">{seasonVideo.eyebrow}</p>
-            <h2 id="season-title" className="mt-2 font-display text-[2.4rem] leading-[1.05] font-light text-navy md:text-[2.7rem] lg:whitespace-nowrap">
+            <h2 id="season-title" data-split="heading" className="mt-2 font-display text-[2.4rem] leading-[1.05] font-light text-navy md:text-[2.7rem] lg:whitespace-nowrap">
               {seasonVideo.title}
             </h2>
             <p className="mt-5 text-[12px] font-normal tracking-[0.2em] text-navy/80 uppercase">{seasonVideo.subtitle}</p>

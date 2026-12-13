@@ -17,10 +17,10 @@ export function CompleteLooks() {
     <section aria-labelledby="looks-title" className="overflow-x-clip bg-ivory py-24 md:py-32">
       <div data-reveal className="mb-12 flex flex-col items-center gap-4 px-6 text-center md:mb-16">
         <p aria-hidden className="-mb-3 font-fleur text-[2.6rem] leading-none text-navy/45 md:text-[3.2rem]">Shop the look</p>
-        <h2 id="looks-title" className="font-display text-4xl font-light text-navy md:text-[3.2rem]">
+        <h2 id="looks-title" data-split="heading" className="font-display text-4xl font-light text-navy md:text-[3.2rem]">
           Discover the complete looks
         </h2>
-        <p className="text-sm text-navy/70 md:text-[15px]">
+        <p data-split="text" className="text-sm text-navy/70 md:text-[15px]">
           Be inspired by the signature style of AVINA jewellery — and stock the whole set.
         </p>
       </div>

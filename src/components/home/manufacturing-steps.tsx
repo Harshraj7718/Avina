@@ -88,7 +88,7 @@ export function ManufacturingSteps() {
       {/* Fixed intro panel inside the pinned area (desktop) */}
       <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[34vw] flex-col justify-center bg-gradient-to-r from-navy from-80% to-navy/0 pr-16 pl-10 lg:flex xl:pl-16">
         <p className="text-[10px] tracking-[0.38em] text-ivory/55 uppercase">Inside our facility</p>
-        <p className="mt-5 font-display text-4xl leading-[1.05] font-light text-ivory xl:text-5xl">
+        <p data-split="heading" className="mt-5 font-display text-4xl leading-[1.05] font-light text-ivory xl:text-5xl">
           Six stages. <em>One standard.</em>
         </p>
         <p className="mt-5 max-w-xs text-sm leading-relaxed text-ivory/60">

@@ -22,13 +22,13 @@ export function PartnerCta() {
 
       <div className="relative mx-auto flex min-h-[720px] max-w-[1500px] flex-col justify-center px-6 py-24 md:px-10">
         <div data-reveal className="max-w-2xl">
-          <p className="text-[10px] tracking-[0.4em] text-ivory/70 uppercase">For jewellery retailers across India</p>
-          <h2 id="partner-title" className="mt-6 font-noir text-[2.7rem] leading-[1.05] font-normal md:text-[4.6rem]">
+          <p data-split="eyebrow" className="text-[10px] tracking-[0.4em] text-ivory/70 uppercase">For jewellery retailers across India</p>
+          <h2 id="partner-title" data-split="heading" className="mt-6 font-noir text-[2.7rem] leading-[1.05] font-normal md:text-[4.6rem]">
             Source Smarter.
             <br />
             <em>Grow Your Margins.</em>
           </h2>
-          <p className="mt-7 max-w-lg text-[15px] leading-relaxed text-ivory/75">
+          <p data-split="text" className="mt-7 max-w-lg text-[15px] leading-relaxed text-ivory/75">
             Join AVINA DIRECT to unlock manufacturer pricing, the full design library and a dedicated trade desk for
             quotations, orders and reorders.
           </p>

@@ -55,7 +55,7 @@ export async function SiteFooter({ showTrust = true }: { showTrust?: boolean } =
         <section aria-label="Shop the AVINA edit" className="bg-ivory pt-24 md:pt-32">
           <div data-reveal className="mx-auto mb-12 flex max-w-[1440px] flex-col items-center gap-4 px-6 text-center md:mb-16">
             <p className="text-[10px] tracking-[0.36em] text-navy/55 uppercase">@avinadirect</p>
-            <p className="font-display text-4xl leading-[1.05] text-navy md:text-6xl">
+            <p data-split="heading" className="font-display text-4xl leading-[1.05] text-navy md:text-6xl">
               Crafted in silver, <em className="font-light">styled for retail.</em>
             </p>
           </div>
@@ -112,7 +112,7 @@ export async function SiteFooter({ showTrust = true }: { showTrust?: boolean } =
             <div className="grid gap-16 border-b border-ivory/10 py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
               <div data-reveal className="lg:col-span-7 lg:pr-16">
                 <p className="mb-5 text-[10px] tracking-[0.36em] text-ivory/50 uppercase">The Trade Edit</p>
-                <h3 className="mb-4 font-display text-4xl leading-[1.05] md:text-5xl">
+                <h3 data-split="heading" className="mb-4 font-display text-4xl leading-[1.05] md:text-5xl">
                   New designs, every week — <em className="font-light text-ivory/75">first to retailers.</em>
                 </h3>
                 <p className="mb-10 max-w-lg text-sm leading-relaxed text-ivory/60">

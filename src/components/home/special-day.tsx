@@ -57,10 +57,10 @@ export function SpecialDay() {
       {/* Product rail */}
       <div className="flex min-w-0 flex-col justify-center py-16 lg:py-20">
         <div data-reveal className="mb-10 flex flex-col items-center gap-3 px-6 text-center">
-          <h2 id="special-title" className="font-display text-4xl font-light text-navy md:text-[3rem]">
+          <h2 id="special-title" data-split="heading" className="font-display text-4xl font-light text-navy md:text-[3rem]">
             Jewellery for your special day
           </h2>
-          <p className="max-w-md text-sm text-navy/60">
+          <p data-split="text" className="max-w-md text-sm text-navy/60">
             Weddings, engagements and festive ceremonies — bridal designs your customers will treasure.
           </p>
         </div>

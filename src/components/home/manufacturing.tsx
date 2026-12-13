@@ -27,18 +27,19 @@ export function Manufacturing() {
           </div>
         </div>
         <div data-reveal className="lg:col-span-6 lg:order-1 lg:pr-10">
-          <p className="text-[10px] tracking-[0.38em] text-ivory/55 uppercase">{sectionCopy.manufacturing.eyebrow}</p>
+          <p data-split="eyebrow" className="text-[10px] tracking-[0.38em] text-ivory/55 uppercase">{sectionCopy.manufacturing.eyebrow}</p>
           <h2 id="mfg-title" className="mt-5 font-display text-[2.6rem] leading-[1.02] font-light md:text-[4.2rem]">
-            Designed for Retail.
-            <br />
-            <span className="mt-2 inline-flex items-baseline gap-[0.28em] font-amalfi text-[2.7rem] leading-[1.1] whitespace-nowrap sm:text-[3.1rem] md:text-[4.6rem]">
+            <span data-split="heading" className="block">Designed for Retail.</span>
+            <span className="block overflow-hidden pb-[0.12em]">
+            <span data-rise className="mt-2 inline-flex items-baseline gap-[0.28em] font-amalfi text-[2.7rem] leading-[1.1] whitespace-nowrap sm:text-[3.1rem] md:text-[4.6rem]">
               Crafted by
               {/* Same wordmark as the header; sr-only text keeps the heading readable as "Crafted by AVINA." */}
               <AvinaLogo decorative className="w-[2.9em] translate-y-[0.04em] self-baseline" />
               <span className="sr-only">{" "}AVINA.</span>
             </span>
+            </span>
           </h2>
-          <p className="mt-7 max-w-lg text-[15px] leading-relaxed text-ivory/65">{sectionCopy.manufacturing.text}</p>
+          <p data-split="text" className="mt-7 max-w-lg text-[15px] leading-relaxed text-ivory/65">{sectionCopy.manufacturing.text}</p>
           <ul className="mt-8 grid max-w-lg gap-x-6 gap-y-3 sm:grid-cols-2">
             {capabilities.map((c) => (
               <li key={c} className="flex items-start gap-3 text-sm text-ivory/80">
