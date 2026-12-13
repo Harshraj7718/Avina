@@ -1,69 +1,92 @@
-import Image from "next/image";
+import type { Metadata } from "next"
+
+import { SiteHeader } from "@/components/header/site-header"
+import { SiteFooter } from "@/components/footer/site-footer"
+import { ScrollReveal } from "@/components/motion/scroll-reveal"
+import { HeroSlider } from "@/components/home/hero-slider"
+import { CategoryGrid } from "@/components/home/category-grid"
+import { FeaturedCollections } from "@/components/home/featured-collections"
+import { WhyAvina } from "@/components/home/why-avina"
+import { Manufacturing } from "@/components/home/manufacturing"
+import { ProductShowcase } from "@/components/home/product-showcase"
+import { CompleteLooks } from "@/components/home/complete-looks"
+import { SeasonVideo } from "@/components/home/season-video"
+import { SpecialDay } from "@/components/home/special-day"
+import { PartnerCta } from "@/components/home/partner-cta"
+import { TrustService } from "@/components/home/trust-service"
+import { JsonLd } from "@/lib/schema"
+import { categories, newArrivals } from "@/data/home"
+import { siteConfig } from "@/config/site"
+
+export const metadata: Metadata = {
+  title: { absolute: `${siteConfig.name} — 925 Sterling Silver Jewellery, Manufacturer Direct` },
+  alternates: { canonical: "/" },
+}
+
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ItemList",
+      name: "Shop by Category",
+      itemListElement: categories.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: c.label,
+        url: `${siteConfig.url}${c.href}`,
+      })),
+    },
+    {
+      "@type": "ItemList",
+      name: "New Arrivals",
+      itemListElement: newArrivals.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Product",
+          name: p.name,
+          sku: p.code,
+          image: `${p.image}?w=800`,
+          category: p.category,
+          material: "925 Sterling Silver",
+          brand: { "@type": "Brand", name: "AVINA" },
+          weight: { "@type": "QuantitativeValue", value: parseFloat(p.weight), unitCode: "GRM" },
+        },
+      })),
+    },
+  ],
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+    <>
+      <JsonLd data={homeJsonLd} />
+      <SiteHeader overlay />
+      <ScrollReveal>
+        <main id="main">
+          {/* 1 — Premium hero banner */}
+          <HeroSlider />
+          {/* 2 — Shop by category */}
+          <CategoryGrid />
+          {/* 3 — Featured collections: campaign banners, complete looks, special day */}
+          <FeaturedCollections />
+          <SeasonVideo />
+          <CompleteLooks />
+          <SpecialDay />
+          {/* 4 — Why AVINA Direct */}
+          <WhyAvina />
+          {/* 5 — Manufacturing & craftsmanship */}
+          <Manufacturing />
+          {/* 6 — New arrivals / bestsellers */}
+          <ProductShowcase />
+          {/* 7 — Retail partner CTA */}
+          <PartnerCta />
+          {/* 8 — Trust & service */}
+          <TrustService />
+        </main>
+      </ScrollReveal>
+      {/* 9 — Footer */}
+      <SiteFooter showTrust={false} />
+    </>
+  )
 }
