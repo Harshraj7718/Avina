@@ -1,6 +1,9 @@
 "use server"
 
-import { tradeNewsletterSchema } from "@/lib/validation"
+import { cookies } from "next/headers"
+
+import { ACCESS_COOKIE, ACCESS_MAX_AGE, signAccess, verifyAccess } from "@/lib/access"
+import { accessSchema, CARD_MAX_BYTES, CARD_TYPES, enquirySchema, tradeNewsletterSchema } from "@/lib/validation"
 
 export type ActionResult = { ok: true } | { ok: false; error: string }
 
@@ -12,5 +15,75 @@ export async function subscribeToTradeUpdates(input: unknown): Promise<ActionRes
 
   // TODO: connect to CRM / email provider (e.g. Resend, HubSpot, Zoho).
   await new Promise((r) => setTimeout(r, 600))
+  return { ok: true }
+}
+
+
+export type EnquiryResult = { ok: true; reference: string } | { ok: false; error: string }
+
+/**
+ * Receives a trade enquiry. AVINA DIRECT does not take orders online: the
+ * trade desk replies with a quotation, then the order is confirmed offline.
+ */
+export async function submitEnquiry(input: unknown): Promise<EnquiryResult> {
+  // Browsing is open, but sending an enquiry needs a buyer account.
+  const account = await verifyAccess((await cookies()).get(ACCESS_COOKIE)?.value)
+  if (!account) return { ok: false, error: "Please create your buyer account to send an enquiry." }
+
+  const parsed = enquirySchema.safeParse(input)
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0]?.message ?? "Please check the form and try again." }
+  }
+  if (parsed.data.website) return { ok: true, reference: "ENQ-RECEIVED" } // silently drop bots
+
+  const d = new Date()
+  const stamp = `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`
+  const reference = `ENQ-${stamp}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`
+
+  // TODO: deliver to the trade desk — e.g. email via Resend, a Zoho/HubSpot CRM lead,
+  // or a Google Sheet — including parsed.data.items (design codes + quantities).
+  await new Promise((r) => setTimeout(r, 700))
+  return { ok: true, reference }
+}
+
+/* ───────── Retailer registration → unlocks the site ───────── */
+
+
+
+export async function registerRetailer(formData: FormData): Promise<ActionResult> {
+  const parsed = accessSchema.safeParse({
+    name: formData.get("name"),
+    businessName: formData.get("businessName"),
+    gstin: formData.get("gstin"),
+    phone: formData.get("phone"),
+    email: formData.get("email"),
+    city: formData.get("city"),
+    businessType: formData.get("businessType"),
+    consent: formData.get("consent") === "true",
+    website: formData.get("website") ?? "",
+  })
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0]?.message ?? "Please check the form and try again." }
+  }
+  if (parsed.data.website) return { ok: false, error: "Could not complete registration." }
+
+  // Optional visiting / business card (image or PDF)
+  const card = formData.get("card")
+  if (card instanceof File && card.size > 0) {
+    if (!CARD_TYPES.includes(card.type)) return { ok: false, error: "Business card must be a JPG, PNG, WebP or PDF." }
+    if (card.size > CARD_MAX_BYTES) return { ok: false, error: "Business card file must be under 5 MB." }
+    // TODO: store the file (S3 / Cloudflare R2 / Vercel Blob) and attach it to the profile.
+  }
+
+  // TODO: save the profile and notify the trade desk (email / CRM) for approval.
+  const { name, businessName, gstin } = parsed.data
+  const store = await cookies()
+  store.set(ACCESS_COOKIE, await signAccess({ name, businessName, gstin }), {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: ACCESS_MAX_AGE,
+  })
   return { ok: true }
 }

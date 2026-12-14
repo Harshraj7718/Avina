@@ -1,13 +1,12 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Link from "next/link"
 import { Pause, Play } from "lucide-react"
 
 import { seasonVideo } from "@/data/home"
 
 /**
- * "What's New in 2026" — a muted, looping campaign film with a white card
+ * Production film — a muted, looping clip of the workshop with a white card
  * overlapping its right edge. The film only plays while on screen and starts
  * paused for visitors who prefer reduced motion.
  */
@@ -70,7 +69,7 @@ export function SeasonVideo() {
         <div data-clip className="relative aspect-[4/5] overflow-hidden bg-navy sm:aspect-[4/3] lg:col-span-8 lg:aspect-auto lg:h-[82vh] lg:max-h-[820px] lg:min-h-[560px]">
           <video
             ref={videoRef}
-            className="absolute inset-0 size-full object-cover object-[50%_16%]"
+            className="absolute inset-0 size-full object-cover object-[70%_50%]"
             src={near ? seasonVideo.src : undefined}
             poster={near ? seasonVideo.poster : undefined}
             muted
@@ -111,13 +110,13 @@ export function SeasonVideo() {
             </h2>
             <p className="mt-5 text-[12px] font-normal tracking-[0.2em] text-navy/80 uppercase">{seasonVideo.subtitle}</p>
             <p className="mx-auto mt-5 max-w-xs text-sm leading-relaxed text-navy/60">{seasonVideo.text}</p>
-            <Link
+            <a
               href={seasonVideo.href}
               className="group/b relative mt-9 inline-flex h-[52px] items-center justify-center overflow-hidden bg-navy px-10 text-[11px] font-normal tracking-[0.24em] text-ivory uppercase"
             >
               <span className="absolute inset-0 origin-bottom scale-y-0 bg-navy-deep transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover/b:scale-y-100" />
-              <span className="relative">Discover now</span>
-            </Link>
+              <span className="relative">{seasonVideo.cta}</span>
+            </a>
           </div>
         </div>
       </div>

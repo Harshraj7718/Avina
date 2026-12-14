@@ -9,19 +9,19 @@ const items = [
     icon: FileCheck2,
     title: "GST Registered Business",
     text: `Proper GST invoicing on every order. GSTIN ${siteConfig.gstin}.`,
-    href: "/about",
+    href: "/#why-avina",
   },
   {
     icon: BadgeCheck,
     title: "925 Silver Specifications",
     text: "92.5% pure sterling silver, purity-stamped, with weight and finish listed for every design.",
-    href: "/quality",
+    href: "/#manufacturing",
   },
   {
     icon: ShieldCheck,
     title: "Quality Assurance Process",
     text: "Purity, weight, stone-setting, plating and finish checks before anything leaves our floor.",
-    href: "/quality",
+    href: "/#manufacturing",
   },
   {
     icon: Truck,
@@ -39,18 +39,18 @@ const items = [
     icon: Factory,
     title: "Manufacturing Experience",
     text: `Crafting silver jewellery since ${siteConfig.foundingYear}, from design to dispatch under one roof.`,
-    href: "/manufacturing",
+    href: "/#manufacturing",
   },
 ]
 
 export function TrustService() {
   return (
-    <section aria-labelledby="trust-title" className="bg-ivory py-24 md:py-32">
+    <section id="trust" aria-labelledby="trust-title" className="scroll-mt-20 bg-ivory py-24 md:py-32">
       <div className="mx-auto max-w-[1400px] px-6 md:px-10">
         <SectionHeading
           eyebrow="Trust & Service"
           title={<span id="trust-title">Built on transparency.</span>}
-          text="Everything a jewellery retailer needs to buy with confidence."
+          text="Everything a jewellery retailer needs to source with confidence."
           className="mb-16 md:mb-20"
         />
         <ul data-reveal-stagger className="grid gap-px bg-navy/12 sm:grid-cols-2 lg:grid-cols-3">

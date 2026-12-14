@@ -134,7 +134,7 @@ export function NewsletterForm() {
                 </span>
                 <span>
                   I agree to receive trade communications from AVINA and accept the{" "}
-                  <a href="/legal/privacy" className="text-ivory/85 underline underline-offset-2 hover:text-ivory">
+                  <a href="#contact" className="text-ivory/85 underline underline-offset-2 hover:text-ivory">
                     Privacy Policy
                   </a>
                   .

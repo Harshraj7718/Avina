@@ -10,7 +10,7 @@ import { StatCounter } from "./stat-counter"
 
 export function Manufacturing() {
   return (
-    <section aria-labelledby="mfg-title" className="bg-navy text-ivory">
+    <section id="manufacturing" aria-labelledby="mfg-title" className="scroll-mt-20 bg-navy text-ivory">
       {/* Intro: editorial split */}
       <div className="mx-auto grid max-w-[1500px] items-center gap-12 px-6 pt-24 pb-20 md:px-10 md:pt-36 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6 lg:order-2">
@@ -49,7 +49,7 @@ export function Manufacturing() {
             ))}
           </ul>
           <Link
-            href="/manufacturing"
+            href="#manufacturing"
             className="mt-10 inline-flex h-12 items-center border border-ivory/60 px-8 text-[11px] tracking-[0.24em] uppercase transition-colors duration-500 hover:bg-ivory hover:text-navy"
           >
             Inside our manufacturing
@@ -65,7 +65,7 @@ export function Manufacturing() {
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col border-b border-ivory/15 py-10 pr-6 lg:border-b-0 lg:border-l lg:pl-10 lg:first:border-l-0 lg:first:pl-0">
               <dt className="order-2 mt-3 text-[10px] tracking-[0.3em] text-ivory/55 uppercase">{s.label}</dt>
-              <dd className="font-cherie text-5xl md:text-6xl">
+              <dd className="font-cherie text-4xl sm:text-5xl md:text-6xl">
                 <StatCounter value={s.value} suffix={s.suffix} />
               </dd>
             </div>

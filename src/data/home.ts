@@ -7,37 +7,38 @@
 const u = (id: string) => `https://images.unsplash.com/photo-${id}`
 
 export const announcements = [
-  "Manufacturer-direct 925 sterling silver · Pan-India delivery",
-  "Mixed-design ordering — build your assortment, piece by piece",
-  "GST invoicing on every order · Register as a retail partner",
+  "Manufacturer-direct 925 sterling silver · Trade enquiries only",
+  "Add any mix of designs to one enquiry — quotation within one working day",
+  "GST-registered manufacturer · Custom manufacturing & private label",
 ]
 
 /** Section 1 — copy from the brief; stays fixed while the campaign images rotate. */
 export const heroCopy = {
   title: "Your Jewellery Business. Our Manufacturing Expertise.",
   text: "Discover premium 925 sterling silver jewellery, sourced directly from the manufacturer.",
-  primary: { label: "Explore Collections", href: "/collections" },
-  secondary: { label: "Become an AVINA Retail Partner", href: "/retail-partner" },
+  primary: { label: "Browse Catalog", href: "/products" },
+  secondary: { label: "Become an AVINA Retail Partner", href: "/#partner" },
 } as const
 
+/** Hero slideshow — black-and-white campaign imagery, crossfading with a slow zoom. */
 export const heroSlides = [
   {
-    image: u("1475179593777-bd12fd56b85d"),
-    alt: "Model wearing sterling silver drop earrings in soft coastal light",
-    eyebrow: "AVINA DIRECT · 925 Sterling Silver",
-    position: "object-[50%_35%]",
+    image: "/hero/slide-diamond-setting.jpg",
+    alt: "Tweezers holding a diamond above a silver ring set in a bench vice",
+    eyebrow: "925 sterling silver · Made for retail",
+    position: "object-[55%_50%]",
   },
   {
-    image: u("1633934542430-0905ccb5f050"),
-    alt: "Close-up of hands layered with silver rings and fine necklaces",
-    eyebrow: "Manufacturer-direct · Wholesale only",
+    image: "/hero/slide-loupe-inspection.jpg",
+    alt: "A jeweller inspecting a ring through a head-mounted loupe",
+    eyebrow: "Every piece inspected under the loupe",
     position: "object-center",
   },
   {
-    image: u("1636972708846-7988b903a53c"),
-    alt: "Model with statement drop earrings in warm evening light",
-    eyebrow: "New designs every week",
-    position: "object-[50%_25%]",
+    image: "/hero/slide-bench-setting.jpg",
+    alt: "Tweezers holding a stone above a ring on a wooden bench peg",
+    eyebrow: "Set by hand at the bench",
+    position: "object-center",
   },
 ] as const
 
@@ -46,27 +47,23 @@ export const heroSlides = [
  * Mixkit #50782), re-encoded without audio — replace with AVINA's own season film.
  */
 export const seasonVideo = {
-  src: "/videos/fall-winter-2026.mp4",
-  poster: "/videos/fall-winter-2026-poster.jpg",
-  alt: "Campaign film: model wearing statement jewellery from the Fall-Winter 2026 collection",
-  eyebrow: "Fall–Winter",
-  title: "What's New in 2026",
-  subtitle: "Discover the new Fall-Winter 2026 collection",
-  text: "Fresh statement and everyday designs in 925 sterling silver — available to order now for the festive and wedding season.",
-  href: "/collections/fall-winter-2026",
+  src: "/videos/silver-production.mp4",
+  poster: "/videos/silver-production-poster.jpg",
+  alt: "A jeweller heating and soldering a piece with a torch at a workshop bench",
+  eyebrow: "Inside our workshop",
+  title: "Made by hand, in Rajkot",
+  subtitle: "Watch AVINA 925 silver jewellery in production",
+  text: "Every design starts at the bench — shaped, soldered and set by skilled hands, then finished, plated and quality-checked before it ships. See how it’s made, then enquire for your range.",
+  cta: "See how we make it",
+  href: "#manufacturing",
 } as const
 
 /** Section intros (headings + supporting copy) for sections 2, 3 and 5. */
 export const sectionCopy = {
   categories: {
     eyebrow: "925 Sterling Silver",
-    title: "Shop by Category",
-    text: "Earrings, studs, rings, necklaces, pendants and bracelets — every design photographed, specified and ready to order.",
-  },
-  collections: {
-    eyebrow: "Curated by our studio",
-    title: "Featured Collections",
-    text: "Curated collections captured in editorial campaigns — cohesive design stories that are easy to merchandise and simple to reorder.",
+    title: "Browse by Category",
+    text: "CZ-studded 925 sterling silver earrings and rings — every design coded, photographed and ready for your trade enquiry.",
   },
   manufacturing: {
     eyebrow: "Manufacturing & Craftsmanship",
@@ -74,87 +71,123 @@ export const sectionCopy = {
   },
 } as const
 
-export const categories = [
-  { label: "Earrings", href: "/category/earrings", image: u("1713004539634-a6694a83f3d9"), count: "1,240 designs" },
-  { label: "Studs", href: "/category/studs", image: u("1769151591224-2eee6793b885"), count: "860 designs" },
-  { label: "Rings", href: "/category/rings", image: u("1589674781759-c21c37956a44"), count: "1,120 designs" },
-  { label: "Necklaces", href: "/category/necklaces", image: u("1676329947145-99145926d3eb"), count: "640 designs" },
-  { label: "Pendants", href: "/category/pendants", image: u("1598560917505-59a3ad559071"), count: "720 designs" },
-  { label: "Bracelets", href: "/category/bracelets", image: u("1676301086281-e65f219c7f22"), count: "410 designs" },
-] as const
 
-export const moreCategories = [
-  { label: "Chains", href: "/category/chains" },
-  { label: "Anklets", href: "/category/anklets" },
-  { label: "Men's Jewellery", href: "/collections/mens" },
-  { label: "Lightweight Jewellery", href: "/collections/lightweight" },
-]
 
-export const featuredCollections = [
-  {
-    name: "Bold Collection",
-    tagline: "Sculpted links, layered chains, polished weight",
-    image: u("1610702422639-102e738549fd"),
-    alt: "Model in a black top wearing layered sterling silver chains",
-    href: "/collections/bold",
-  },
-  {
-    name: "Tubogas Collection",
-    tagline: "Flexible silver, soft light, effortless shine",
-    image: u("1611652032931-10fc009c980a"),
-    alt: "Model in a white shirt wearing a fine sterling silver necklace",
-    href: "/collections/tubogas",
-  },
-] as const
 
+/** Real AVINA 925 designs, from the trade catalogue PDFs (earrings: HSER001–012, rings: HSR001–016). */
 export type Product = {
   id: string
   name: string
+  /** SKU shown to the trade, e.g. HSER001 */
   code: string
-  weight: string
-  category: string
+  /** Descriptive line, e.g. "925 Sterling Silver CZ Floral Ring" */
+  kind: string
+  collection: string
+  category: "Earrings" | "Rings"
+  /** Local path in /public/products (or a remote URL) */
   image: string
-  badge?: "New" | "Bestseller" | "Lightweight"
 }
 
-export const newArrivals: Product[] = [
-  { id: "p1", name: "Orbit Hoop Earrings", code: "AVE-2041", weight: "4.2 g", category: "Earrings", image: u("1765464281313-b3844388b316"), badge: "New" },
-  { id: "p2", name: "Fleur Cluster Ring", code: "AVR-1187", weight: "3.8 g", category: "Rings", image: u("1583937443566-6fe1a1c6e400"), badge: "New" },
-  { id: "p3", name: "Tree of Life Pendant", code: "AVP-0932", weight: "2.6 g", category: "Pendants", image: u("1636103952204-0b738c225264"), badge: "Lightweight" },
-  { id: "p4", name: "Halo Drop Pendant", code: "AVP-0957", weight: "3.1 g", category: "Pendants", image: u("1589128777073-263566ae5e4d"), badge: "New" },
-  { id: "p5", name: "Classic Cable Chain", code: "AVC-0410", weight: "9.5 g", category: "Chains", image: u("1605884878538-6468614df578") },
-  { id: "p6", name: "Serpentine Cuff", code: "AVB-0618", weight: "14.0 g", category: "Bracelets", image: u("1639065643006-e217c4fee12e"), badge: "New" },
-  { id: "p7", name: "Ocean Sapphire Pendant", code: "AVP-0974", weight: "3.4 g", category: "Pendants", image: u("1599643477877-530eb83abc8e") },
-  { id: "p8", name: "Crossover Pavé Ring", code: "AVR-1203", weight: "4.6 g", category: "Rings", image: u("1550368566-f9cc32d7392d"), badge: "New" },
+/** Local product photos are served as-is; remote (Unsplash) images get size params. */
+export const productImage = (image: string, w: number) =>
+  image.startsWith("/") ? image : `${image}?auto=format&fit=crop&w=${w}&q=80`
+
+export const earrings: Product[] = [
+  { id: "HSER001", name: "Cupid’s Crush", code: "HSER001", kind: "925 Sterling Silver CZ Heart Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER001.jpg" },
+  { id: "HSER002", name: "Starstruck", code: "HSER002", kind: "CZ Sunburst Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER002.jpg" },
+  { id: "HSER003", name: "Heart on Loop", code: "HSER003", kind: "925 Sterling Silver CZ Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER003.jpg" },
+  { id: "HSER004", name: "Double the Love", code: "HSER004", kind: "925 Sterling Silver CZ Heart Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER004.jpg" },
+  { id: "HSER005", name: "Love Within", code: "HSER005", kind: "925 Sterling Silver CZ Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER005.jpg" },
+  { id: "HSER006", name: "Petal Pop", code: "HSER006", kind: "925 Sterling Silver CZ Floral Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER006.jpg" },
+  { id: "HSER007", name: "Love Hug", code: "HSER007", kind: "925 Sterling Silver CZ Heart Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER007.jpg" },
+  { id: "HSER008", name: "Love in Motion", code: "HSER008", kind: "925 Sterling Silver CZ Heart Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER008.jpg" },
+  { id: "HSER009", name: "Nova Medallion", code: "HSER009", kind: "925 Sterling Silver CZ Stud Earrings", collection: "The Celestial Edit", category: "Earrings", image: "/products/HSER009.jpg" },
+  { id: "HSER010", name: "Angel Glow", code: "HSER010", kind: "925 Sterling Silver CZ Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER010.jpg" },
+  { id: "HSER011", name: "Heartburst", code: "HSER011", kind: "925 Sterling Silver CZ Floral Heart Stud Earrings", collection: "The Love Bloom Edit", category: "Earrings", image: "/products/HSER011.jpg" },
+  { id: "HSER012", name: "Butterfly Effect", code: "HSER012", kind: "925 Sterling Silver CZ Butterfly Stud Earrings", collection: "The Wings Edit", category: "Earrings", image: "/products/HSER012.jpg" },
 ]
 
-export const bestsellers: Product[] = [
-  { id: "b1", name: "Filigree Dome Studs", code: "AVS-0311", weight: "2.9 g", category: "Studs", image: u("1713004539634-a6694a83f3d9"), badge: "Bestseller" },
-  { id: "b2", name: "Petal Halo Studs", code: "AVS-0288", weight: "1.8 g", category: "Studs", image: u("1769151591224-2eee6793b885"), badge: "Lightweight" },
-  { id: "b3", name: "Twin Pavé Band", code: "AVR-0902", weight: "4.1 g", category: "Rings", image: u("1589674781759-c21c37956a44"), badge: "Bestseller" },
-  { id: "b4", name: "Heart Station Necklace", code: "AVN-0544", weight: "3.6 g", category: "Necklaces", image: u("1676329947145-99145926d3eb"), badge: "Bestseller" },
-  { id: "b5", name: "Cushion Solitaire Pendant", code: "AVP-0711", weight: "3.3 g", category: "Pendants", image: u("1598560917505-59a3ad559071") },
-  { id: "b6", name: "Heart Charm Bracelet", code: "AVB-0472", weight: "6.8 g", category: "Bracelets", image: u("1676301086281-e65f219c7f22"), badge: "Bestseller" },
-  { id: "b7", name: "Laurel Statement Earrings", code: "AVE-1720", weight: "7.4 g", category: "Earrings", image: u("1693212793204-bcea856c75fe") },
-  { id: "b8", name: "Blossom Cluster Ring", code: "AVR-0866", weight: "5.2 g", category: "Rings", image: u("1762505464779-17f78cbfa8b4"), badge: "Bestseller" },
+export const rings: Product[] = [
+  { id: "HSR001", name: "Bloom Drift", code: "HSR001", kind: "925 Sterling Silver CZ Floral Ring", collection: "The Bloom Edit", category: "Rings", image: "/products/HSR001.jpg" },
+  { id: "HSR002", name: "Eternal Twist", code: "HSR002", kind: "925 Sterling Silver CZ Infinity Ring", collection: "The Forever Edit", category: "Rings", image: "/products/HSR002.jpg" },
+  { id: "HSR003", name: "Sparkle Sway", code: "HSR003", kind: "925 Sterling Silver CZ Crossover Ring", collection: "The Statement Edit", category: "Rings", image: "/products/HSR003.jpg" },
+  { id: "HSR004", name: "Deco Royale", code: "HSR004", kind: "925 Sterling Silver CZ Filigree Statement Ring", collection: "The Royale Edit", category: "Rings", image: "/products/HSR004.jpg" },
+  { id: "HSR005", name: "Crossover Crush", code: "HSR005", kind: "925 Sterling Silver CZ Statement Ring", collection: "The Statement Edit", category: "Rings", image: "/products/HSR005.jpg" },
+  { id: "HSR006", name: "Dazzle Drift", code: "HSR006", kind: "925 Sterling Silver CZ Sculptural Ring", collection: "The Statement Edit", category: "Rings", image: "/products/HSR006.jpg" },
+  { id: "HSR007", name: "Heart Halo", code: "HSR007", kind: "925 Sterling Silver CZ Heart Ring", collection: "The Love Edit", category: "Rings", image: "/products/HSR007.jpg" },
+  { id: "HSR008", name: "Marquise Muse", code: "HSR008", kind: "925 Sterling Silver CZ Pavé Ring", collection: "The Signature Edit", category: "Rings", image: "/products/HSR008.jpg" },
+  { id: "HSR009", name: "Celeste Flow", code: "HSR009", kind: "925 Sterling Silver CZ Crossover Ring", collection: "The Celeste Collection", category: "Rings", image: "/products/HSR009.jpg" },
+  { id: "HSR010", name: "Orbit Kiss", code: "HSR010", kind: "925 Sterling Silver CZ Spiral Ring", collection: "The Celestial Collection", category: "Rings", image: "/products/HSR010.jpg" },
+  { id: "HSR011", name: "Starfall", code: "HSR011", kind: "925 Sterling Silver CZ Floating Cluster Ring", collection: "The Celestial Collection", category: "Rings", image: "/products/HSR011.jpg" },
+  { id: "HSR012", name: "Bloomfinity", code: "HSR012", kind: "925 Sterling Silver Floral CZ Ring", collection: "The Floral Luxe Collection", category: "Rings", image: "/products/HSR012.jpg" },
+  { id: "HSR013", name: "Arabesque", code: "HSR013", kind: "925 Sterling Silver CZ Scrollwork Ring", collection: "The Royal Elegance Collection", category: "Rings", image: "/products/HSR013.jpg" },
+  { id: "HSR014", name: "Vineora", code: "HSR014", kind: "925 Sterling Silver CZ Botanical Vine Ring", collection: "The Botanical Luxe Collection", category: "Rings", image: "/products/HSR014.jpg" },
+  { id: "HSR015", name: "Ivyelle", code: "HSR015", kind: "925 Sterling Silver CZ Double Row Leaf Ring", collection: "The Botanical Luxe Collection", category: "Rings", image: "/products/HSR015.jpg" },
+  { id: "HSR016", name: "Aurelle", code: "HSR016", kind: "925 Sterling Silver Double Pavé Openwork Ring", collection: "The Celestial Elegance Collection", category: "Rings", image: "/products/HSR016.jpg" },
 ]
+
+export const allProducts: Product[] = [...earrings, ...rings]
+const byCode = (code: string) => allProducts.find((p) => p.code === code)!
+
+export const categories = [
+  { label: "Earrings", href: "/category/earrings", image: "/products/HSER011.jpg", count: `${earrings.length} designs` },
+  { label: "Rings", href: "/category/rings", image: "/products/HSR012.jpg", count: `${rings.length} designs` },
+] as const
+
+/** Four ways into the range — every design belongs to exactly one theme. */
+export const collectionThemes = [
+  {
+    id: "love",
+    title: "The Love Edit",
+    tagline: "Hearts, halos and everything in between",
+    text: "Open hearts, double hearts and halo settings — the designs buyers reach for first.",
+    cover: "HSER004",
+    codes: ["HSER001", "HSER003", "HSER004", "HSER005", "HSER007", "HSER008", "HSER010", "HSR007"],
+  },
+  {
+    id: "celestial",
+    title: "Celestial",
+    tagline: "Stars, orbits and falling light",
+    text: "Sunburst studs, star medallions and spiral rings set with brilliant CZ.",
+    cover: "HSER009",
+    codes: ["HSER002", "HSER009", "HSR009", "HSR010", "HSR011", "HSR016"],
+  },
+  {
+    id: "botanical",
+    title: "Bloom & Botanical",
+    tagline: "Petals, vines and butterfly wings",
+    text: "Floral studs, leaf bands and trailing vines — fresh, feminine and easy to sell.",
+    cover: "HSER011",
+    codes: ["HSER006", "HSER011", "HSER012", "HSR001", "HSR012", "HSR014", "HSR015"],
+  },
+  {
+    id: "statement",
+    title: "Statement & Royale",
+    tagline: "Crossovers, filigree and scrollwork",
+    text: "Bolder rings with sculptural lines, ornate scrollwork and pavé detail.",
+    cover: "HSR004",
+    codes: ["HSR002", "HSR003", "HSR004", "HSR005", "HSR006", "HSR008", "HSR013"],
+  },
+].map((t) => ({ ...t, cover: byCode(t.cover), products: t.codes.map(byCode) }))
+
+export type CollectionTheme = (typeof collectionThemes)[number]
 
 export const advantages = [
   { title: "Manufacturer-direct pricing", text: "No middlemen between our workshop and your counter — better landed cost, healthier margins." },
   { title: "Premium 925 sterling silver", text: "Every piece is 92.5% pure silver, purity-tested and stamped, with rhodium or gold finishes." },
   { title: "Extensive design library", text: "Thousands of live designs across earrings, rings, chains and more — with new drops every week." },
-  { title: "Mixed-design ordering", text: "Build your assortment design by design. No forced sets, low minimums per style." },
+  { title: "Mixed-design ordering", text: "Enquire design by design for your assortment. No forced sets, low minimums per style." },
   { title: "Reliable replenishment", text: "Bestsellers held in ready stock, so reorders reach you fast and your shelves never thin out." },
   { title: "Retailer-focused sourcing", text: "A dedicated trade desk, GST invoicing and quotations built around how jewellery stores buy." },
 ]
 
 export const manufacturingSteps = [
-  { step: "01", title: "Casting", text: "Precision lost-wax casting in certified 925 sterling silver alloy, batch-tested for purity.", image: u("1623304741393-54f6c11c0da6"), alt: "Craftsman working a piece of cast metal" },
-  { step: "02", title: "Finishing", text: "Sprues removed, edges filed and every surface hand-shaped at the jeweller's bench.", image: u("1786840320410-a7bec09c393c"), alt: "Jeweller using a saw to shape a silver ring" },
-  { step: "03", title: "Polishing", text: "Multi-stage tumbling and hand polishing for a clean, mirror-bright surface.", image: u("1628058494685-6c2f796ac24a"), alt: "Hands holding a jewellery tool while polishing" },
-  { step: "04", title: "Plating", text: "Rhodium, gold and oxidised finishes applied in-house for lasting colour and shine.", image: u("1764760214881-69e2a3198c11"), alt: "Craftsman in an apron working in the plating workshop" },
-  { step: "05", title: "Quality Control", text: "Purity, weight, stone-setting, clasp and finish checks on every piece before dispatch.", image: u("1772470091578-534d72103823"), alt: "Craftsman with magnifying loupes inspecting work" },
-  { step: "06", title: "Production & Dispatch", text: "Ready stock on bestsellers, scheduled production runs and secure packing for pan-India delivery.", image: u("1772442125267-7640b4b5f2fe"), alt: "Artisan finishing pieces at a jewellery workbench" },
+  { step: "01", title: "Casting", text: "Precision lost-wax casting in certified 925 sterling silver alloy, batch-tested for purity.", image: "/process/casting.jpg", alt: "Molten metal pouring from a crucible during casting" },
+  { step: "02", title: "Finishing", text: "Sprues removed, edges filed and every surface hand-shaped at the jeweller's bench.", image: "/process/finishing.jpg", alt: "A jeweller filing a metal piece at the finishing bench" },
+  { step: "03", title: "Polishing", text: "Multi-stage tumbling and hand polishing for a clean, mirror-bright surface.", image: "/process/polishing.jpg", alt: "Hands polishing a silver chain with a rotary tool" },
+  { step: "04", title: "Plating", text: "Rhodium, gold and oxidised finishes applied in-house for lasting colour and shine.", image: "/process/plating.jpg", alt: "Gloved hands holding a ring at the plating station" },
+  { step: "05", title: "Quality Control", text: "Purity, weight, stone-setting, clasp and finish checks on every piece before dispatch.", image: "/process/quality-loupe.jpg", alt: "A jeweller holding a silver ring and a loupe for the final quality check" },
+  { step: "06", title: "Production & Dispatch", text: "Ready stock on bestsellers, scheduled production runs and secure packing for pan-India delivery.", image: "/process/avina-packaging.jpg", alt: "AVINA Direct 925 Silver branded packaging: shopping bag, ribboned gift box and ring box" },
 ] as const
 
 /** Production capabilities — TODO: confirm figures with AVINA. */
@@ -177,7 +210,7 @@ export const capabilities = [
 export const partnerSteps = [
   { title: "Register", text: "Share your store and GST details." },
   { title: "Get approved", text: "Unlock trade pricing within 24 hours." },
-  { title: "Order & reorder", text: "Build mixed-design orders anytime." },
+  { title: "Enquire & reorder", text: "Send enquiries for any mix of designs; we quote within a day." },
 ]
 
 export const partnerImage = {
@@ -197,40 +230,35 @@ export type LookHotspot = { x: number; y: number; product: Product }
 export const completeLooks: { id: string; title: string; image: string; alt: string; hotspots: LookHotspot[] }[] = [
   {
     id: "look-daylight",
-    title: "The Daylight Set",
+    title: "The Daylight Look",
     image: u("1611653842967-39eb011b2ca3"),
-    alt: "Model in a white shirt wearing silver drop earrings and a fine beaded necklace",
-    hotspots: [
-      { x: 51, y: 45, product: { id: "l1", name: "Crystal Drop Earrings", code: "AVE-2210", weight: "3.4 g", category: "Earrings", image: u("1713004539634-a6694a83f3d9") } },
-      { x: 44, y: 74, product: { id: "l2", name: "Satellite Bead Necklace", code: "AVN-0618", weight: "4.9 g", category: "Necklaces", image: u("1676329947145-99145926d3eb") } },
-    ],
+    alt: "Model in a white shirt wearing silver earrings",
+    hotspots: [{ x: 51, y: 45, product: byCode("HSER005") }],
   },
   {
     id: "look-evening",
-    title: "The Evening Set",
+    title: "The Evening Look",
     image: u("1632325707710-2bce161b7642"),
-    alt: "Model wearing a halo stud earring and a fine silver pendant necklace",
-    hotspots: [
-      { x: 80, y: 23, product: { id: "l3", name: "Halo Drop Studs", code: "AVS-0352", weight: "2.2 g", category: "Studs", image: u("1769151591224-2eee6793b885") } },
-      { x: 49, y: 89, product: { id: "l4", name: "Emerald-Cut Halo Pendant", code: "AVP-1012", weight: "3.0 g", category: "Pendants", image: u("1598560917505-59a3ad559071") } },
-      { x: 74, y: 64, product: { id: "l5", name: "Fine Diamond-Cut Chain", code: "AVC-0455", weight: "2.8 g", category: "Chains", image: u("1605884878538-6468614df578") } },
-    ],
+    alt: "Model wearing a sparkling silver stud earring",
+    hotspots: [{ x: 80, y: 23, product: byCode("HSER011") }],
   },
 ]
 
 /* ───────── Jewellery for your special day ───────── */
 
-export const specialDay = {
-  title: "Bridal & Ceremony",
-  image: u("1740674570259-a47d713a2976"),
-  alt: "Bride in a maroon lehenga wearing a statement silver and pearl necklace set",
-  href: "/collections/bridal",
-  products: [
-    { id: "s1", name: "Solitaire Bridal Duo", code: "AVR-1301", weight: "5.6 g", category: "Rings", image: u("1587947330318-88fcd9055420") },
-    { id: "s2", name: "Oval Halo Ring", code: "AVR-1288", weight: "3.9 g", category: "Rings", image: u("1499899833954-5ecd9439d17f") },
-    { id: "s3", name: "Cascade Bridal Necklace", code: "AVN-0802", weight: "28.5 g", category: "Necklaces", image: u("1744369382892-eb5b6a2fdc6f") },
-    { id: "s4", name: "Pear Halo Ring", code: "AVR-1294", weight: "4.2 g", category: "Rings", image: u("1605100804567-1ffe942b5cd6") },
-    { id: "s5", name: "Crystal Tennis Bracelet", code: "AVB-0705", weight: "11.2 g", category: "Bracelets", image: u("1573408301185-9146fe634ad0") },
-    { id: "s6", name: "Cushion Halo Ring", code: "AVR-1276", weight: "4.4 g", category: "Rings", image: u("1613945407943-59cd755fd69e") },
-  ] satisfies Product[],
-}
+
+/* ───────── How wholesale enquiries work (no online ordering) ───────── */
+export const enquirySteps = [
+  { step: "01", title: "Shortlist designs", text: "Browse the catalogue and tap “Add to enquiry” on any design — mix as many styles as you like." },
+  { step: "02", title: "Send your enquiry", text: "Add quantities and your store details, then send it — or share the list on WhatsApp." },
+  { step: "03", title: "Receive a quotation", text: "Our trade desk replies within one working day with trade prices, stock and lead times." },
+  { step: "04", title: "Confirm & we manufacture", text: "Approve the quotation — ready stock is dispatched, made-to-order pieces go into production." },
+] as const
+
+/** Wholesale terms — TODO: confirm every figure with AVINA before launch. */
+export const wholesaleTerms = [
+  { label: "Minimum per design", value: "6 pcs" },
+  { label: "Ready-stock dispatch", value: "2–4 days" },
+  { label: "Made-to-order lead time", value: "15–25 days" },
+  { label: "Custom & private label", value: "From 50 pcs" },
+] as const

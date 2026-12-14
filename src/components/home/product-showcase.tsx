@@ -5,17 +5,17 @@ import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 
-import { bestsellers, newArrivals } from "@/data/home"
+import { earrings, rings } from "@/data/home"
 import { cn } from "@/lib/utils"
 import { ProductCard } from "./product-card"
 
 const tabs = [
-  { id: "new", label: "New Arrivals", products: newArrivals, href: "/collections/new-arrivals" },
-  { id: "best", label: "Bestsellers", products: bestsellers, href: "/collections/bestsellers" },
+  { id: "earrings", label: "Earrings", products: earrings, href: "/category/earrings" },
+  { id: "rings", label: "Rings", products: rings, href: "/category/rings" },
 ] as const
 
 export function ProductShowcase() {
-  const [active, setActive] = useState<(typeof tabs)[number]["id"]>("new")
+  const [active, setActive] = useState<(typeof tabs)[number]["id"]>("earrings")
   const scroller = useRef<HTMLDivElement>(null)
   const tab = tabs.find((t) => t.id === active)!
 
@@ -31,7 +31,7 @@ export function ProductShowcase() {
         <div data-reveal className="flex flex-col items-center gap-8 text-center">
           <p className="text-[10px] tracking-[0.38em] text-navy/60 uppercase">The wholesale catalogue</p>
           <h2 id="ps-title" className="sr-only">
-            New Arrivals and Bestsellers
+            Earrings and Rings
           </h2>
           <div role="tablist" aria-label="Product lists" className="flex items-center gap-8 md:gap-14">
             {tabs.map((t) => (
@@ -61,7 +61,7 @@ export function ProductShowcase() {
 
         <div className="mt-10 mb-8 flex items-center justify-between md:mt-14">
           <p className="text-xs text-navy/55">
-            {tab.products.length} featured designs · mixed-design ordering, low MOQ per style
+            {tab.products.length} CZ designs in 925 sterling silver · enquire for any mix, low MOQ per design
           </p>
           <div className="flex gap-2">
             <ArrowButton label="Previous products" onClick={() => scrollBy(-1)}>
@@ -104,8 +104,8 @@ export function ProductShowcase() {
           <span className="relative">Browse the wholesale catalogue</span>
           <ArrowRight className="relative size-4 transition-transform duration-500 group-hover/b:translate-x-1" strokeWidth={1.3} />
         </Link>
-        <Link href="/how-to-order" className="footer-link text-[11px] tracking-[0.2em] text-navy/60 uppercase">
-          How ordering works
+        <Link href="/#how-it-works" className="footer-link text-[11px] tracking-[0.2em] text-navy/60 uppercase">
+          How wholesale enquiries work
         </Link>
       </div>
     </section>

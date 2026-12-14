@@ -6,7 +6,7 @@ import { partnerImage, partnerSteps } from "@/data/home"
 
 export function PartnerCta() {
   return (
-    <section aria-labelledby="partner-title" className="relative overflow-hidden bg-navy text-ivory">
+    <section id="partner" aria-labelledby="partner-title" className="scroll-mt-20 relative overflow-hidden bg-navy text-ivory">
       <div className="absolute inset-0">
         <div data-parallax="8" className="absolute -inset-y-[10%] inset-x-0">
           <Image
@@ -30,10 +30,10 @@ export function PartnerCta() {
           </h2>
           <p data-split="text" className="mt-7 max-w-lg text-[15px] leading-relaxed text-ivory/75">
             Join AVINA DIRECT to unlock manufacturer pricing, the full design library and a dedicated trade desk for
-            quotations, orders and reorders.
+            quotations and easy reorders.
           </p>
           <Link
-            href="/retail-partner"
+            href="/access"
             className="group/b relative mt-10 inline-flex h-14 items-center gap-3 overflow-hidden bg-ivory px-10 text-[11px] font-normal tracking-[0.24em] text-navy uppercase"
           >
             <span className="absolute inset-0 origin-bottom scale-y-0 bg-sand transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover/b:scale-y-100" />

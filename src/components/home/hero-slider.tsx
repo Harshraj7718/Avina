@@ -8,12 +8,15 @@ import { ChevronDown } from "lucide-react"
 
 import { heroCopy, heroSlides } from "@/data/home"
 import { cn } from "@/lib/utils"
+import { useEnquiry } from "@/components/enquiry/enquiry-provider"
 import { DemoCredit } from "@/components/footer/demo-credit"
 
 const DURATION = 7000
 const ease = [0.22, 1, 0.36, 1] as const
 
+/** Black-and-white campaign slideshow: crossfade + slow zoom, with a fixed headline and CTAs. */
 export function HeroSlider() {
+  const { account, count, open: openEnquiry } = useEnquiry()
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const slide = heroSlides[index]
@@ -30,11 +33,10 @@ export function HeroSlider() {
     <section
       aria-roledescription="carousel"
       aria-label="AVINA campaign"
-      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-navy text-ivory"
+      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-black text-ivory"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Images — crossfade with slow Ken Burns zoom */}
       <AnimatePresence initial={false}>
         <motion.div
           key={index}
@@ -46,12 +48,12 @@ export function HeroSlider() {
         >
           <motion.div
             className="absolute inset-0"
-            initial={{ scale: 1.12 }}
+            initial={{ scale: 1.1 }}
             animate={{ scale: 1 }}
             transition={{ duration: DURATION / 1000 + 1.5, ease: "linear" }}
           >
             <Image
-              src={`${slide.image}?auto=format&fit=crop&w=2400&q=80`}
+              src={slide.image}
               alt={slide.alt}
               fill
               preload={index === 0}
@@ -64,10 +66,8 @@ export function HeroSlider() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Legibility gradients */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy/40 via-transparent to-navy/65" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/80 md:via-black/20" />
 
-      {/* Copy — the brief's headline, text and CTAs stay fixed; only the campaign image and eyebrow rotate */}
       <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col items-center justify-end px-6 pb-36 text-center md:pb-40">
         <div className="relative mb-6 h-4 w-full overflow-hidden">
           <AnimatePresence mode="wait" initial={false}>
@@ -86,27 +86,34 @@ export function HeroSlider() {
         <h1 className="hero-rise max-w-6xl font-velora text-[2.3rem] leading-[1.06] tracking-[0.02em] uppercase md:text-[3.3rem] xl:text-[3.8rem]">
           {heroCopy.title}
         </h1>
-        <p className="hero-rise mt-6 max-w-xl text-sm leading-relaxed text-ivory/85 [animation-delay:120ms] md:text-base">
-          {heroCopy.text}
-        </p>
+        <p className="hero-rise mt-6 max-w-xl text-sm leading-relaxed text-ivory/85 [animation-delay:120ms] md:text-base">{heroCopy.text}</p>
         <div className="hero-rise mt-10 flex flex-col gap-3 [animation-delay:240ms] sm:flex-row">
           <Link
             href={heroCopy.primary.href}
-            className="group/b relative inline-flex h-[52px] min-w-[240px] items-center justify-center overflow-hidden bg-ivory px-8 text-[11px] font-normal tracking-[0.24em] text-navy uppercase"
+            className="group/b relative inline-flex h-[56px] min-w-[220px] items-center justify-center overflow-hidden rounded-full bg-ivory px-9 text-[11px] font-normal tracking-[0.24em] text-navy uppercase"
           >
             <span className="absolute inset-0 origin-bottom scale-y-0 bg-sand transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover/b:scale-y-100" />
             <span className="relative">{heroCopy.primary.label}</span>
           </Link>
-          <Link
-            href={heroCopy.secondary.href}
-            className="inline-flex h-[52px] min-w-[240px] items-center justify-center border border-ivory/70 px-6 text-[11px] font-normal tracking-[0.16em] uppercase backdrop-blur-[2px] transition-colors duration-500 hover:bg-ivory hover:text-navy md:px-8 md:tracking-[0.24em]"
-          >
-            {heroCopy.secondary.label}
-          </Link>
+          {account ? (
+            <button
+              type="button"
+              onClick={openEnquiry}
+              className="inline-flex h-[56px] min-w-[220px] items-center justify-center rounded-full border border-ivory/80 px-9 text-[11px] font-normal tracking-[0.24em] uppercase backdrop-blur-[2px] transition-colors duration-500 hover:bg-ivory hover:text-navy"
+            >
+              My enquiry{count ? ` (${count})` : ""}
+            </button>
+          ) : (
+            <Link
+              href="/access"
+              className="inline-flex h-[56px] min-w-[220px] items-center justify-center rounded-full border border-ivory/80 px-9 text-[11px] font-normal tracking-[0.24em] uppercase backdrop-blur-[2px] transition-colors duration-500 hover:bg-ivory hover:text-navy"
+            >
+              Buyer Login
+            </Link>
+          )}
         </div>
       </div>
 
-      {/* Progress / pagination */}
       <div className="absolute inset-x-0 bottom-14 z-10 mx-auto flex max-w-[1600px] items-end justify-between px-6 md:px-10">
         <div className="flex items-center gap-3" role="tablist" aria-label="Choose slide">
           {heroSlides.map((s, i) => (
@@ -119,7 +126,7 @@ export function HeroSlider() {
               onClick={() => go(i)}
               className="group py-3"
             >
-              <span className="relative block h-px w-10 overflow-hidden bg-ivory/30 md:w-16">
+              <span className="relative block h-px w-8 overflow-hidden bg-ivory/30 md:w-14">
                 {i === index && (
                   <motion.span
                     key={`${index}-${paused}`}
@@ -137,16 +144,12 @@ export function HeroSlider() {
             0{index + 1} / 0{heroSlides.length}
           </span>
         </div>
-
         <a href="#categories" aria-label="Scroll to categories" className="hidden flex-col items-center gap-2 md:flex">
-          <motion.span animate={{ y: [0, 6, 0] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}>
-            <ChevronDown className="size-5" strokeWidth={1.2} />
-          </motion.span>
+          <ChevronDown className="size-5 animate-bounce" strokeWidth={1.2} />
         </a>
         <span className="hidden text-[10px] tracking-[0.32em] uppercase opacity-70 md:block">Manufacturer Direct</span>
       </div>
 
-      {/* Demo credit — same running line as the footer, in green */}
       <DemoCredit variant="hero" className="absolute inset-x-0 bottom-0 z-20" />
     </section>
   )

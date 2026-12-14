@@ -4,12 +4,12 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react"
-import { ChevronLeft, ChevronRight, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Menu, Search, ClipboardList, UserRound, X } from "lucide-react"
 
 import { announcements } from "@/data/home"
 import { drawerNav, megaMenu, popularSearches, primaryNav } from "@/config/navigation"
 import { siteConfig } from "@/config/site"
-import { useOrderList } from "@/components/order/order-list-provider"
+import { useEnquiry } from "@/components/enquiry/enquiry-provider"
 import { WhatsAppIcon } from "@/components/footer/social-icons"
 import { cn } from "@/lib/utils"
 import { AvinaLogo } from "@/components/brand/avina-logo"
@@ -24,7 +24,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [megaOpen, setMegaOpen] = useState(false)
-  const { count } = useOrderList()
+  const { count, open: openEnquiry, account } = useEnquiry()
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0
@@ -91,17 +91,23 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
             {/* Right */}
             <div className="flex items-center justify-end gap-1 md:gap-3">
-              <Link
-                href="/account/login"
+              <a
+                href={account ? "/access/logout" : "/access"}
                 className="hidden items-center gap-2 px-2 text-[10px] tracking-[0.24em] uppercase opacity-85 transition-opacity hover:opacity-100 md:flex"
               >
-                <UserRound className="size-[18px]" strokeWidth={1.2} /> Retailer Login
-              </Link>
-              <Link href="/account/login" aria-label="Retailer login" className="grid size-10 place-items-center md:hidden">
+                <UserRound className="size-[18px]" strokeWidth={1.2} /> {account ? "Sign out" : "Buyer Login"}
+              </a>
+              <a href={account ? "/access/logout" : "/access"} aria-label={account ? "Sign out" : "Buyer login"} className="grid size-10 place-items-center md:hidden">
                 <UserRound className="size-5" strokeWidth={1.2} />
-              </Link>
-              <Link href="/order-list" aria-label={`Order list, ${count} designs`} className="relative grid size-10 place-items-center">
-                <ShoppingBag className="size-5" strokeWidth={1.2} />
+              </a>
+              <button
+                type="button"
+                onClick={openEnquiry}
+                aria-label={`Enquiry list, ${count} design${count === 1 ? "" : "s"}`}
+                className="relative flex h-10 items-center gap-2 pr-1 pl-2 md:pr-2"
+              >
+                <ClipboardList className="size-5" strokeWidth={1.2} />
+                <span className="hidden text-[10px] tracking-[0.24em] uppercase lg:inline">Enquiry</span>
                 <AnimatePresence>
                   {count > 0 && (
                     <motion.span
@@ -110,7 +116,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                       animate={{ scale: 1, opacity: 1 }}
                       exit={{ scale: 0.4, opacity: 0 }}
                       className={cn(
-                        "absolute top-1 right-0.5 grid size-[17px] place-items-center rounded-full text-[9px] font-normal",
+                        "absolute top-1 left-5 grid size-[17px] place-items-center rounded-full text-[9px] font-normal",
                         solid ? "bg-navy text-ivory" : "bg-ivory text-navy"
                       )}
                     >
@@ -118,7 +124,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                     </motion.span>
                   )}
                 </AnimatePresence>
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -151,17 +157,17 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                 className="absolute inset-x-0 top-full hidden border-b border-navy/10 bg-ivory text-navy lg:block"
               >
                 <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-10 px-10 py-12">
-                  <MegaColumn title="Shop by Category" links={megaMenu.categories} className="col-span-3 columns-2" />
+                  <MegaColumn title="Browse by Category" links={megaMenu.categories} className="col-span-3" />
                   <MegaColumn title="Collections" links={megaMenu.collections} className="col-span-3" />
                   <div className="col-span-6 grid grid-cols-2 gap-6">
                     {[
-                      { label: "New Arrivals", href: "/collections/new-arrivals", img: "1765464281313-b3844388b316" },
-                      { label: "Lightweight Edit", href: "/collections/lightweight", img: "1676329947145-99145926d3eb" },
+                      { label: "CZ Earrings", href: "/category/earrings", img: "/products/HSER011.jpg" },
+                      { label: "CZ Rings", href: "/category/rings", img: "/products/HSR012.jpg" },
                     ].map((card) => (
                       <Link key={card.href} href={card.href} className="group block">
                         <div className="relative aspect-[4/3] overflow-hidden bg-[#efede9]">
                           <Image
-                            src={`https://images.unsplash.com/photo-${card.img}?auto=format&fit=crop&w=700&q=80`}
+                            src={card.img}
                             alt={card.label}
                             fill
                             sizes="300px"
@@ -195,12 +201,12 @@ function IconButton({ label, onClick, children }: { label: string; onClick: () =
 
 function MegaColumn({ title, links, className }: { title: string; links: { label: string; href: string }[]; className?: string }) {
   return (
-    <div>
-      <p className="mb-6 text-[10px] tracking-[0.32em] text-navy/50 uppercase">{title}</p>
-      <ul className={cn("gap-x-8 space-y-3.5", className)}>
+    <div className={className}>
+      <p className="mb-6 text-[10px] tracking-[0.32em] whitespace-nowrap text-navy/50 uppercase">{title}</p>
+      <ul className="space-y-3.5">
         {links.map((l) => (
-          <li key={l.href} className="break-inside-avoid">
-            <Link href={l.href} className="footer-link font-vanity text-lg">
+          <li key={l.label}>
+            <Link href={l.href} className="footer-link font-vanity text-lg whitespace-nowrap">
               {l.label}
             </Link>
           </li>
@@ -247,6 +253,7 @@ function AnnouncementBar() {
 }
 
 function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { account } = useEnquiry()
   return (
     <AnimatePresence>
       {open && (
@@ -285,7 +292,7 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
                     <p className="mb-4 text-[10px] tracking-[0.32em] text-navy/45 uppercase">{group.title}</p>
                     <ul className="grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
                       {group.links.map((l) => (
-                        <li key={l.href}>
+                        <li key={l.label}>
                           <Link href={l.href} onClick={onClose} className="footer-link font-vanity text-xl leading-snug">
                             {l.label}
                           </Link>
@@ -297,9 +304,9 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
               </ul>
             </nav>
             <div className="grid grid-cols-2 border-t border-navy/10">
-              <Link href="/account/login" onClick={onClose} className="flex h-16 items-center justify-center gap-2 text-[11px] tracking-[0.22em] uppercase hover:bg-sand/60">
-                <UserRound className="size-4" strokeWidth={1.3} /> Retailer Login
-              </Link>
+              <a href={account ? "/access/logout" : "/access"} className="flex h-16 items-center justify-center gap-2 text-[11px] tracking-[0.22em] uppercase hover:bg-sand/60">
+                <UserRound className="size-4" strokeWidth={1.3} /> {account ? "Sign out" : "Buyer Login"}
+              </a>
               <a
                 href={siteConfig.contact.whatsappHref}
                 target="_blank"

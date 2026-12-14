@@ -306,3 +306,5 @@ html:has(.site-preloader) .hero-rise { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .credit-marquee { animation: none; }
 }
+
+@keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 0.85; transform: none; } }

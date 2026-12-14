@@ -6,7 +6,7 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useGSAP } from "@gsap/react"
 
-import { manufacturingSteps } from "@/data/home"
+import { manufacturingSteps, productImage } from "@/data/home"
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -70,11 +70,11 @@ export function ManufacturingSteps() {
             <div className="relative aspect-[4/5] overflow-hidden bg-navy-deep">
               <div data-step-img className="absolute inset-0">
                 <Image
-                  src={`${s.image}?auto=format&fit=crop&w=1000&q=80`}
+                  src={productImage(s.image, 1000)}
                   alt={s.alt}
                   fill
                   sizes="(min-width:1024px) 30vw, 78vw"
-                  className="object-cover"
+                  className="object-cover grayscale contrast-[1.05]"
                 />
               </div>
               <span className="absolute top-5 left-5 font-cherie text-5xl text-ivory/90">{s.step}</span>

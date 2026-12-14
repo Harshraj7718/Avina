@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import { Check, Plus, ShoppingBag } from "lucide-react"
+import { Check, ClipboardList, Plus } from "lucide-react"
 
-import { completeLooks, type LookHotspot } from "@/data/home"
-import { useOrderList } from "@/components/order/order-list-provider"
+import { completeLooks, productImage, type LookHotspot } from "@/data/home"
+import { useEnquiry } from "@/components/enquiry/enquiry-provider"
 import { cn } from "@/lib/utils"
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -16,7 +15,7 @@ export function CompleteLooks() {
   return (
     <section aria-labelledby="looks-title" className="overflow-x-clip bg-ivory py-24 md:py-32">
       <div data-reveal className="mb-12 flex flex-col items-center gap-4 px-6 text-center md:mb-16">
-        <p aria-hidden className="-mb-3 font-fleur text-[2.6rem] leading-none text-navy/45 md:text-[3.2rem]">Shop the look</p>
+        <p aria-hidden className="-mb-3 font-fleur text-[2.6rem] leading-none text-navy/45 md:text-[3.2rem]">Stock the look</p>
         <h2 id="looks-title" data-split="heading" className="font-display text-4xl font-light text-navy md:text-[3.2rem]">
           Discover the complete looks
         </h2>
@@ -36,7 +35,7 @@ export function CompleteLooks() {
 
 function Look({ look }: { look: (typeof completeLooks)[number] }) {
   const [open, setOpen] = useState<number | null>(null)
-  const { add, has } = useOrderList()
+  const { add, addMany, has, open: openEnquiry } = useEnquiry()
   const ref = useRef<HTMLDivElement>(null)
   const setAdded = look.hotspots.every((h) => has(h.product.id))
   const active = open === null ? null : look.hotspots[open]
@@ -82,25 +81,28 @@ function Look({ look }: { look: (typeof completeLooks)[number] }) {
               id={`${look.id}-card`}
               hotspot={active}
               added={has(active.product.id)}
-              onAdd={() => add(active.product.id)}
+              onAdd={() => add(active.product)}
             />
           )}
         </AnimatePresence>
 
         <button
           type="button"
-          onClick={() => look.hotspots.forEach((h) => !has(h.product.id) && add(h.product.id))}
+          onClick={() => {
+            addMany(look.hotspots.map((h) => h.product))
+            openEnquiry()
+          }}
           className={cn(
             "absolute right-4 bottom-4 z-10 inline-flex h-14 items-center gap-3 px-6 text-[11px] tracking-[0.24em] uppercase shadow-[0_10px_30px_-12px_rgba(15,29,56,0.35)] transition-colors duration-500 md:right-6 md:bottom-6 md:px-8",
             setAdded ? "bg-navy text-ivory" : "bg-white text-navy hover:bg-navy hover:text-ivory"
           )}
         >
-          {setAdded ? <Check className="size-4" strokeWidth={1.4} /> : <ShoppingBag className="size-4" strokeWidth={1.3} />}
-          {setAdded ? "Set in order list" : "Buy the set"}
+          {setAdded ? <Check className="size-4" strokeWidth={1.4} /> : <ClipboardList className="size-4" strokeWidth={1.3} />}
+          {setAdded ? "In enquiry" : "Enquire for this look"}
         </button>
       </div>
       <p className="mt-4 text-[10px] tracking-[0.28em] text-navy/50 uppercase">
-        {look.title} · {look.hotspots.length} designs
+        {look.title} · {look.hotspots.length} {look.hotspots.length === 1 ? "design" : "designs"}
       </p>
     </article>
   )
@@ -156,7 +158,6 @@ function ProductPopover({
   onAdd: () => void
 }) {
   const { x, y, product } = hotspot
-  const slug = product.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
   const alignRight = x > 55
   const above = y > 60
 
@@ -178,22 +179,20 @@ function ProductPopover({
       )}
     >
       <div className="relative size-20 shrink-0 overflow-hidden bg-[#efede9]">
-        <Image src={`${product.image}?auto=format&fit=crop&w=240&h=240&q=80`} alt="" fill sizes="80px" className="object-cover" />
+        <Image src={productImage(product.image, 240)} alt="" fill sizes="80px" className="object-cover" />
       </div>
       <div className="flex min-w-0 flex-col">
         <p className="text-[9px] tracking-[0.22em] text-navy/50 uppercase">
-          {product.code} · {product.weight}
+          {product.code} · {product.collection}
         </p>
-        <Link href={`/product/${slug}`} className="mt-1 font-lys text-[17px] leading-tight hover:underline">
-          {product.name}
-        </Link>
+        <p className="mt-1 font-lys text-[17px] leading-tight">{product.name}</p>
         <button
           type="button"
           onClick={onAdd}
           className="mt-auto inline-flex items-center gap-1.5 self-start pt-2 text-[10px] tracking-[0.2em] uppercase underline-offset-4 hover:underline"
         >
           {added ? <Check className="size-3" strokeWidth={1.8} /> : <Plus className="size-3" strokeWidth={1.8} />}
-          {added ? "Added" : "Add to order"}
+          {added ? "In enquiry" : "Add to enquiry"}
         </button>
       </div>
     </motion.div>

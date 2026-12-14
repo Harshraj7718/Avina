@@ -5,17 +5,17 @@ import { SiteFooter } from "@/components/footer/site-footer"
 import { ScrollReveal } from "@/components/motion/scroll-reveal"
 import { HeroSlider } from "@/components/home/hero-slider"
 import { CategoryGrid } from "@/components/home/category-grid"
-import { FeaturedCollections } from "@/components/home/featured-collections"
+import { CollectionThemes } from "@/components/home/collection-themes"
+import { WholesaleEnquiry } from "@/components/home/wholesale-enquiry"
 import { WhyAvina } from "@/components/home/why-avina"
 import { Manufacturing } from "@/components/home/manufacturing"
 import { ProductShowcase } from "@/components/home/product-showcase"
 import { CompleteLooks } from "@/components/home/complete-looks"
 import { SeasonVideo } from "@/components/home/season-video"
-import { SpecialDay } from "@/components/home/special-day"
 import { PartnerCta } from "@/components/home/partner-cta"
 import { TrustService } from "@/components/home/trust-service"
 import { JsonLd } from "@/lib/schema"
-import { categories, newArrivals } from "@/data/home"
+import { allProducts, categories } from "@/data/home"
 import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ const homeJsonLd = {
   "@graph": [
     {
       "@type": "ItemList",
-      name: "Shop by Category",
+      name: "Wholesale categories",
       itemListElement: categories.map((c, i) => ({
         "@type": "ListItem",
         position: i + 1,
@@ -38,19 +38,19 @@ const homeJsonLd = {
     },
     {
       "@type": "ItemList",
-      name: "New Arrivals",
-      itemListElement: newArrivals.map((p, i) => ({
+      name: "AVINA 925 wholesale designs",
+      itemListElement: allProducts.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
         item: {
           "@type": "Product",
           name: p.name,
           sku: p.code,
-          image: `${p.image}?w=800`,
+          image: `${siteConfig.url}${p.image}`,
+          description: p.kind,
           category: p.category,
           material: "925 Sterling Silver",
           brand: { "@type": "Brand", name: "AVINA" },
-          weight: { "@type": "QuantitativeValue", value: parseFloat(p.weight), unitCode: "GRM" },
         },
       })),
     },
@@ -64,28 +64,30 @@ export default function Home() {
       <SiteHeader overlay />
       <ScrollReveal>
         <main id="main">
+          {/* B2B order of emphasis: product → manufacturing → wholesale process → editorial */}
           {/* 1 — Premium hero banner */}
           <HeroSlider />
-          {/* 2 — Shop by category */}
+          {/* 2 — Browse by category */}
           <CategoryGrid />
-          {/* 3 — Featured collections: campaign banners, complete looks, special day */}
-          <FeaturedCollections />
+          {/* 3 — Wholesale catalogue: new arrivals / bestsellers */}
+          <ProductShowcase />
+          {/* 4 — Manufacturing & craftsmanship */}
+          <Manufacturing />
+          {/* 5 — How wholesale enquiries work (no online ordering) */}
+          <WholesaleEnquiry />
+          {/* 6 — Why AVINA Direct */}
+          <WhyAvina />
+          {/* 7 — Collections & campaigns: banners, season film, complete sets, bridal range */}
+          <CollectionThemes />
           <SeasonVideo />
           <CompleteLooks />
-          <SpecialDay />
-          {/* 4 — Why AVINA Direct */}
-          <WhyAvina />
-          {/* 5 — Manufacturing & craftsmanship */}
-          <Manufacturing />
-          {/* 6 — New arrivals / bestsellers */}
-          <ProductShowcase />
-          {/* 7 — Retail partner CTA */}
+          {/* 8 — Retail partner CTA */}
           <PartnerCta />
-          {/* 8 — Trust & service */}
+          {/* 9 — Trust & service */}
           <TrustService />
         </main>
       </ScrollReveal>
-      {/* 9 — Footer */}
+      {/* 10 — Footer */}
       <SiteFooter showTrust={false} />
     </>
   )

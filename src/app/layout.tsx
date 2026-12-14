@@ -19,7 +19,7 @@ import "./globals.css"
 
 import { siteConfig } from "@/config/site"
 import { JsonLd, organizationJsonLd } from "@/lib/schema"
-import { OrderListProvider } from "@/components/order/order-list-provider"
+import { EnquiryProvider } from "@/components/enquiry/enquiry-provider"
 import { INTRO_KEY } from "@/components/intro/intro-key"
 import { SitePreloader } from "@/components/intro/site-preloader"
 
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
     "925 sterling silver jewellery wholesale",
     "silver jewellery manufacturer India",
     "wholesale silver earrings",
-    "B2B jewellery ordering",
+    "B2B jewellery wholesale enquiry",
     "silver jewellery for retailers",
     "AVINA",
   ],
@@ -148,7 +148,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <JsonLd data={organizationJsonLd()} />
-        <OrderListProvider>{children}</OrderListProvider>
+        <EnquiryProvider>{children}</EnquiryProvider>
       </body>
     </html>
   )

@@ -3,7 +3,7 @@ import { advantages } from "@/data/home"
 
 export function WhyAvina() {
   return (
-    <section aria-labelledby="why-title" className="bg-ivory py-24 md:py-36">
+    <section id="why-avina" aria-labelledby="why-title" className="scroll-mt-20 bg-ivory py-24 md:py-36">
       <div className="mx-auto grid max-w-[1400px] gap-16 px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div data-reveal className="lg:sticky lg:top-40">
@@ -12,11 +12,11 @@ export function WhyAvina() {
               The manufacturer&apos;s advantage, <em>on your counter.</em>
             </h2>
             <p data-split="text" className="mt-6 max-w-md text-[15px] leading-relaxed text-navy/65">
-              AVINA DIRECT connects jewellery retailers straight to our workshop — so you buy better, stock smarter and
+              AVINA DIRECT connects jewellery retailers straight to our workshop — so you source better, stock smarter and
               reorder without friction.
             </p>
             <Link
-              href="/why-avina-direct"
+              href="#why-avina"
               className="mt-10 inline-flex h-12 items-center border border-navy px-8 text-[11px] tracking-[0.24em] text-navy uppercase transition-colors duration-500 hover:bg-navy hover:text-ivory"
             >
               Why retailers choose us
