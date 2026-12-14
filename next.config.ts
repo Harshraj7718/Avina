@@ -7,7 +7,20 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
     formats: ["image/avif", "image/webp"],
+    // Optimised images are cached in the browser / CDN for 31 days instead of 4 hours
+    minimumCacheTTL: 60 * 60 * 24 * 31,
   },
+  // Long-lived caching for the site's own media (renamed whenever a file changes)
+  async headers() {
+    const media = "public, max-age=2592000, stale-while-revalidate=604800"
+    return ["/hero", "/products", "/process", "/videos", "/brand"].map((dir) => ({
+      source: `${dir}/:path*`,
+      headers: [{ key: "Cache-Control", value: media }],
+    }))
+  },
+  compress: true,
+  poweredByHeader: false,
+  experimental: { optimizePackageImports: ["lucide-react", "motion", "gsap"] },
   turbopack: {
     rules: {
       "*.css": {

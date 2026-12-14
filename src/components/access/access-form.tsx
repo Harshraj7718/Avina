@@ -106,6 +106,9 @@ export function AccessForm({ onSuccess }: { onSuccess?: () => void }) {
         <span>I confirm this is a registered business and agree to be contacted by the AVINA DIRECT trade desk.</span>
       </label>
       {errors.consent && <p className="-mt-3 text-xs text-red-700">{errors.consent.message}</p>}
+      <p className="-mt-2 text-xs leading-relaxed text-navy/55">
+        Creating an account sets one essential cookie that keeps you signed in on this device for 90 days.
+      </p>
 
       {serverError && (
         <p role="alert" className="text-sm text-red-700">

@@ -9,7 +9,6 @@ import { ChevronDown } from "lucide-react"
 import { heroCopy, heroSlides } from "@/data/home"
 import { cn } from "@/lib/utils"
 import { useEnquiry } from "@/components/enquiry/enquiry-provider"
-import { DemoCredit } from "@/components/footer/demo-credit"
 
 const DURATION = 7000
 const ease = [0.22, 1, 0.36, 1] as const
@@ -68,8 +67,8 @@ export function HeroSlider() {
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black/80 md:via-black/20" />
 
-      <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col items-center justify-end px-6 pb-36 text-center md:pb-40">
-        <div className="relative mb-6 h-4 w-full overflow-hidden">
+      <div className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col items-center justify-end px-6 pb-28 text-center md:pb-32">
+        <div className="mb-5 flex min-h-[2.4rem] w-full items-end justify-center md:mb-6 md:min-h-4">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={index}
@@ -77,7 +76,7 @@ export function HeroSlider() {
               animate={{ y: 0, opacity: 0.85 }}
               exit={{ y: -14, opacity: 0 }}
               transition={{ duration: 0.5, ease }}
-              className="absolute inset-0 text-[10px] tracking-[0.42em] uppercase md:text-[11px]"
+              className="max-w-[20rem] text-[10px] leading-[1.7] tracking-[0.28em] uppercase sm:max-w-none md:text-[11px] md:tracking-[0.42em]"
             >
               {slide.eyebrow}
             </motion.p>
@@ -114,7 +113,7 @@ export function HeroSlider() {
         </div>
       </div>
 
-      <div className="absolute inset-x-0 bottom-14 z-10 mx-auto flex max-w-[1600px] items-end justify-between px-6 md:px-10">
+      <div className="absolute inset-x-0 bottom-8 z-10 mx-auto flex max-w-[1600px] items-end justify-between px-6 md:px-10">
         <div className="flex items-center gap-3" role="tablist" aria-label="Choose slide">
           {heroSlides.map((s, i) => (
             <button
@@ -149,8 +148,6 @@ export function HeroSlider() {
         </a>
         <span className="hidden text-[10px] tracking-[0.32em] uppercase opacity-70 md:block">Manufacturer Direct</span>
       </div>
-
-      <DemoCredit variant="hero" className="absolute inset-x-0 bottom-0 z-20" />
     </section>
   )
 }

@@ -8,8 +8,8 @@ import { siteConfig } from "@/config/site"
 import { INTRO_KEY } from "./intro-key"
 
 /** Shortest time the intro stays up, and the longest it may wait for the page. */
-const MIN_MS = 1100
-const MAX_MS = 2500
+const MIN_MS = 750
+const MAX_MS = 1600
 
 type Phase = "loading" | "leaving" | "done"
 

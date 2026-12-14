@@ -109,9 +109,3 @@ export const footerGallery = [
   { src: "/products/HSR014.jpg", alt: "Vineora — 925 sterling silver CZ botanical vine ring", label: "Vineora", code: "HSR014", href: "/category/rings" },
 ] as const
 
-/** Running credit in the footer. Remove the <DemoCredit /> line in site-footer.tsx for the live site. */
-export const siteCredit = {
-  notice: "This is a demo website",
-  studio: "Zarivaa",
-  developer: "Harsh",
-} as const

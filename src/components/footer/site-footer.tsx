@@ -15,11 +15,11 @@ import {
 
 import { footerColumns, footerGallery, legalLinks, siteConfig } from "@/config/site"
 import { BackToTop } from "./back-to-top"
+import { CookieSettingsButton } from "@/components/consent/cookie-settings-button"
 import { ScrollReveal } from "@/components/motion/scroll-reveal"
 import { NewsletterForm } from "./newsletter-form"
 import { socialIconMap, WhatsAppIcon } from "./social-icons"
 import { AvinaLogo } from "@/components/brand/avina-logo"
-import { DemoCredit } from "./demo-credit"
 
 
 const trustItems = [
@@ -251,9 +251,6 @@ export async function SiteFooter({ showTrust = true }: { showTrust?: boolean } =
             </div>
           </div>
 
-          {/* Demo credit — running ticker */}
-          <DemoCredit />
-
           {/* Legal bar */}
           <div className="border-t border-ivory/10 bg-navy-deep">
             <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-6 text-[11px] text-ivory/45 md:px-10 lg:flex-row lg:items-center lg:justify-between">
@@ -263,9 +260,13 @@ export async function SiteFooter({ showTrust = true }: { showTrust?: boolean } =
               <ul className="flex flex-wrap gap-x-6 gap-y-2">
                 {legalLinks.map((l) => (
                   <li key={l.label}>
-                    <Link href={l.href} className="transition-colors hover:text-ivory">
-                      {l.label}
-                    </Link>
+                    {l.label === "Cookie Settings" ? (
+                      <CookieSettingsButton className="transition-colors hover:text-ivory">{l.label}</CookieSettingsButton>
+                    ) : (
+                      <Link href={l.href} className="transition-colors hover:text-ivory">
+                        {l.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

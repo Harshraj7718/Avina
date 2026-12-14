@@ -11,8 +11,6 @@ import {
   Libre_Caslon_Display,
   Marcellus,
   Mrs_Saint_Delafield,
-  Pinyon_Script,
-  Playfair_Display,
   Prata,
 } from "next/font/google"
 import "./globals.css"
@@ -22,6 +20,7 @@ import { JsonLd, organizationJsonLd } from "@/lib/schema"
 import { EnquiryProvider } from "@/components/enquiry/enquiry-provider"
 import { INTRO_KEY } from "@/components/intro/intro-key"
 import { SitePreloader } from "@/components/intro/site-preloader"
+import { CookieConsent } from "@/components/consent/cookie-consent"
 
 const jost = Jost({
   variable: "--font-jost",
@@ -46,8 +45,6 @@ const cormorant = Cormorant_Garamond({
  */
 // 03 Velora — modern display · hero headline
 const italiana = Italiana({ variable: "--ff-velora", subsets: ["latin"], weight: "400", display: "swap" })
-// 04 Soleil — classic serif · collection names
-const playfair = Playfair_Display({ variable: "--ff-soleil", subsets: ["latin"], weight: ["400"], display: "swap", preload: false })
 // 07 Radiant — elegant serif caps · "Direct · 925 Silver" logo tagline
 const cinzel = Cinzel({ variable: "--ff-radiant", subsets: ["latin"], weight: ["400"], display: "swap", preload: false })
 // 08 Chérie — stylish serif · big figures and stats
@@ -64,8 +61,6 @@ const marcellus = Marcellus({ variable: "--ff-vanity", subsets: ["latin"], weigh
 const prata = Prata({ variable: "--ff-precieuse", subsets: ["latin"], weight: "400", display: "swap", preload: false })
 // 02 Amalfi — signature script · signatures
 const allura = Allura({ variable: "--ff-amalfi", subsets: ["latin"], weight: "400", display: "swap", preload: false })
-// 06 Bellevue — calligraphy script · bridal accent
-const pinyon = Pinyon_Script({ variable: "--ff-bellevue", subsets: ["latin"], weight: "400", display: "swap", preload: false })
 // 10 Fleur — script · section accents
 const greatVibes = Great_Vibes({ variable: "--ff-fleur", subsets: ["latin"], weight: "400", display: "swap", preload: false })
 // 14 Blush — handwritten script · season film accent
@@ -75,7 +70,6 @@ const fontVariables = [
   jost.variable, // 05 Aura — clean sans · body, buttons, labels
   cormorant.variable, // 01 Lumière — modern serif · section headings
   italiana.variable,
-  playfair.variable,
   cinzel.variable,
   bodoni.variable,
   gilda.variable,
@@ -83,7 +77,6 @@ const fontVariables = [
   marcellus.variable,
   prata.variable,
   allura.variable,
-  pinyon.variable,
   greatVibes.variable,
   delafield.variable,
 ].join(" ")
@@ -149,6 +142,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <JsonLd data={organizationJsonLd()} />
         <EnquiryProvider>{children}</EnquiryProvider>
+        <CookieConsent />
       </body>
     </html>
   )

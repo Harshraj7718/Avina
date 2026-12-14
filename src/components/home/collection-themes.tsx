@@ -47,8 +47,8 @@ export function CollectionThemes() {
                   fill
                   sizes="(min-width:1024px) 40vw, 92vw"
                   className={cn(
-                    "object-cover object-[50%_20%] transition-transform duration-[1600ms] ease-[cubic-bezier(.22,1,.36,1)]",
-                    open ? "lg:scale-[1.04]" : "lg:scale-[1.25]",
+                    "object-cover object-[50%_20%] transition-[transform,filter] duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)]",
+                    open ? "lg:scale-[1.04] lg:grayscale-0" : "lg:scale-[1.25] lg:grayscale",
                   )}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 via-55% to-transparent lg:from-navy/90 lg:via-navy/25 lg:via-40%" />
