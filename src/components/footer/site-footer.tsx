@@ -20,6 +20,7 @@ import { ScrollReveal } from "@/components/motion/scroll-reveal"
 import { NewsletterForm } from "./newsletter-form"
 import { socialIconMap, WhatsAppIcon } from "./social-icons"
 import { AvinaLogo } from "@/components/brand/avina-logo"
+import { StockBadge } from "@/components/home/stock-badge"
 
 
 const trustItems = [
@@ -74,6 +75,7 @@ export async function SiteFooter({ showTrust = true }: { showTrust?: boolean } =
                     />
                   </div>
                   <span className="absolute inset-0 bg-gradient-to-t from-navy/75 via-navy/10 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-100" />
+                  <StockBadge className="absolute top-2 left-2 md:top-3 md:left-3" />
                   <span className="absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-5 text-ivory">
                     <span className="flex flex-col gap-0.5">
                       <span className="text-[10px] tracking-[0.24em] whitespace-nowrap uppercase opacity-70">{item.code}</span>

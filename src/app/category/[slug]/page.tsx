@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/category/[slug]">
   const { slug } = await params
   const name = categories[slug as Slug]
   return name
-    ? { title: `${name} — wholesale designs`, description: `AVINA 925 sterling silver CZ ${name.toLowerCase()} for retailers. Add designs to your enquiry.` }
+    ? { title: `${name} — wholesale designs`, description: `AVINA 925 sterling silver CZ ${name.toLowerCase()} for retailers. Add designs to your cart.` }
     : {}
 }
 
@@ -34,7 +34,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
             <p className="text-[10px] tracking-[0.38em] text-navy/60 uppercase">925 Sterling Silver · CZ</p>
             <h1 className="mt-4 font-display text-4xl font-light text-navy md:text-6xl">{name}</h1>
             <p className="mt-5 text-[15px] leading-relaxed text-navy/65">
-              Add the designs you want to your enquiry — quantities and details come next, prices are quoted by our trade desk.
+              Add the designs you want to your cart — quantities and details come next, prices are quoted by our trade desk.
             </p>
           </header>
           <ProductBrowser initial={name} />

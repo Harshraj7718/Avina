@@ -61,7 +61,7 @@ export function ProductShowcase() {
 
         <div className="mt-10 mb-8 flex items-center justify-between md:mt-14">
           <p className="text-xs text-navy/55">
-            {tab.products.length} CZ designs in 925 sterling silver · enquire for any mix, low MOQ per design
+            {tab.products.length} CZ designs in 925 sterling silver · all in stock · enquire for any mix, low MOQ per design
           </p>
           <div className="flex gap-2">
             <ArrowButton label="Previous products" onClick={() => scrollBy(-1)}>

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react"
-import { ChevronLeft, ChevronRight, Menu, Search, ClipboardList, UserRound, X } from "lucide-react"
+import { ChevronLeft, ChevronRight, Menu, Search, ShoppingCart, UserRound, X } from "lucide-react"
 
 import { announcements } from "@/data/home"
 import { drawerNav, megaMenu, popularSearches, primaryNav } from "@/config/navigation"
@@ -12,6 +12,7 @@ import { siteConfig } from "@/config/site"
 import { useEnquiry } from "@/components/enquiry/enquiry-provider"
 import { WhatsAppIcon } from "@/components/footer/social-icons"
 import { cn } from "@/lib/utils"
+import { CART_ADD_EVENT } from "@/lib/fly-to-cart"
 import { AvinaLogo } from "@/components/brand/avina-logo"
 
 
@@ -31,6 +32,13 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     setScrolled(y > 40)
     setHidden(y > 400 && y > prev && !megaOpen)
   })
+
+  // Bring a scrolled-away header back so the cart is visible when a design flies into it
+  useEffect(() => {
+    const show = () => setHidden(false)
+    window.addEventListener(CART_ADD_EVENT, show)
+    return () => window.removeEventListener(CART_ADD_EVENT, show)
+  }, [])
 
   useEffect(() => {
     document.body.style.overflow = menuOpen || searchOpen ? "hidden" : ""
@@ -103,11 +111,12 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               <button
                 type="button"
                 onClick={openEnquiry}
-                aria-label={`Enquiry list, ${count} design${count === 1 ? "" : "s"}`}
+                data-cart-target
+                aria-label={`Cart, ${count} design${count === 1 ? "" : "s"}`}
                 className="relative flex h-10 items-center gap-2 pr-1 pl-2 md:pr-2"
               >
-                <ClipboardList className="size-5" strokeWidth={1.2} />
-                <span className="hidden text-[10px] tracking-[0.24em] uppercase lg:inline">Enquiry</span>
+                <ShoppingCart className="size-5" strokeWidth={1.2} />
+                <span className="hidden text-[10px] tracking-[0.24em] uppercase lg:inline">Cart</span>
                 <AnimatePresence>
                   {count > 0 && (
                     <motion.span

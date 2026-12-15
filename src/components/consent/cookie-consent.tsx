@@ -68,7 +68,7 @@ export function CookieConsent() {
               <div>
                 <p className="font-display text-xl leading-tight">We use cookies</p>
                 <p className="mt-2 text-[13px] leading-relaxed text-navy/70">
-                  Essential cookies keep you signed in and remember your enquiry list. With your OK we also use analytics to
+                  Essential cookies keep you signed in and remember your cart. With your OK we also use analytics to
                   improve the site. You can change this anytime from <strong className="font-normal">Cookie Settings</strong> in the footer.
                 </p>
               </div>
@@ -131,7 +131,7 @@ export function CookieConsent() {
                   <div>
                     <p className="text-sm">Essential</p>
                     <p className="mt-1 text-[13px] leading-relaxed text-navy/65">
-                      Keeps you signed in to your buyer account and remembers your enquiry list. The site can&apos;t work without these.
+                      Keeps you signed in to your buyer account and remembers your cart. The site can&apos;t work without these.
                     </p>
                   </div>
                   <span className="shrink-0 text-[10px] tracking-[0.2em] text-navy/50 uppercase">Always on</span>

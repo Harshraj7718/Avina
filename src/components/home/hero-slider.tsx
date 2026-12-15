@@ -100,7 +100,7 @@ export function HeroSlider() {
               onClick={openEnquiry}
               className="inline-flex h-[56px] min-w-[220px] items-center justify-center rounded-full border border-ivory/80 px-9 text-[11px] font-normal tracking-[0.24em] uppercase backdrop-blur-[2px] transition-colors duration-500 hover:bg-ivory hover:text-navy"
             >
-              My enquiry{count ? ` (${count})` : ""}
+              My cart{count ? ` (${count})` : ""}
             </button>
           ) : (
             <Link

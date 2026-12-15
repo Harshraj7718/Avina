@@ -55,7 +55,7 @@ export function CollectionThemes() {
 
                 <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6 text-ivory md:p-8">
                   <p className="text-[10px] tracking-[0.3em] opacity-70 uppercase">
-                    0{i + 1} · {t.products.length} designs
+                    0{i + 1} · {t.products.length} designs · In stock
                   </p>
                   <h3 className={cn("font-display text-3xl leading-[1.05] font-light transition-[font-size] duration-700 md:text-[2.4rem]", open ? "lg:text-[2.4rem]" : "lg:text-[1.7rem]")}>
                     {t.title}

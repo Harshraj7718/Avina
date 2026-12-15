@@ -67,7 +67,7 @@ export default function CataloguePage() {
                     />
                   </a>
                   <p className="mt-7 text-[10px] tracking-[0.28em] text-navy/50 uppercase">
-                    {c.count} designs · {c.codes}
+                    {c.count} designs · In stock · {c.codes}
                   </p>
                   <h2 className="mt-2 font-display text-3xl font-light text-navy">{c.title}</h2>
                   <p className="mt-3 text-sm leading-relaxed text-navy/65">{c.text}</p>

@@ -10,10 +10,10 @@ import { WholesaleEnquiry } from "@/components/home/wholesale-enquiry"
 import { WhyAvina } from "@/components/home/why-avina"
 import { Manufacturing } from "@/components/home/manufacturing"
 import { ProductShowcase } from "@/components/home/product-showcase"
-import { CompleteLooks } from "@/components/home/complete-looks"
 import { SeasonVideo } from "@/components/home/season-video"
 import { PartnerCta } from "@/components/home/partner-cta"
 import { TrustService } from "@/components/home/trust-service"
+import { FactoryPromise } from "@/components/home/factory-promise"
 import { JsonLd } from "@/lib/schema"
 import { allProducts, categories } from "@/data/home"
 import { siteConfig } from "@/config/site"
@@ -49,7 +49,10 @@ const homeJsonLd = {
           image: `${siteConfig.url}${p.image}`,
           description: p.kind,
           category: p.category,
-          material: "925 Sterling Silver",
+          material: "925 Sterling Silver, rhodium plated, CZ stones",
+          weight: { "@type": "QuantitativeValue", value: 2, unitCode: "GRM" },
+          countryOfOrigin: { "@type": "Country", name: "India" },
+          offers: { "@type": "Offer", availability: "https://schema.org/InStock", businessFunction: "http://purl.org/goodrelations/v1#Sell" },
           brand: { "@type": "Brand", name: "AVINA" },
         },
       })),
@@ -67,6 +70,8 @@ export default function Home() {
           {/* B2B order of emphasis: product → manufacturing → wholesale process → editorial */}
           {/* 1 — Premium hero banner */}
           <HeroSlider />
+          {/* Factory-direct promise */}
+          <FactoryPromise />
           {/* 2 — Browse by category */}
           <CategoryGrid />
           {/* 3 — Wholesale catalogue: new arrivals / bestsellers */}
@@ -80,7 +85,6 @@ export default function Home() {
           {/* 7 — Collections & campaigns: banners, season film, complete sets, bridal range */}
           <CollectionThemes />
           <SeasonVideo />
-          <CompleteLooks />
           {/* 8 — Retail partner CTA */}
           <PartnerCta />
           {/* 9 — Trust & service */}

@@ -74,6 +74,15 @@ export const sectionCopy = {
 
 
 
+/** Details shown on every design. TODO: replace the flat 2 g with each design's real weight. */
+export const productSpecs = [
+  { label: "Purity", value: "925 Sterling Silver" },
+  { label: "Weight", value: "2 g" },
+  { label: "Diamonds", value: "CZ (cubic zirconia)" },
+  { label: "Finish", value: "Rhodium plated" },
+  { label: "Origin", value: "Made in India" },
+] as const
+
 /** Real AVINA 925 designs, from the trade catalogue PDFs (earrings: HSER001–012, rings: HSR001–016). */
 export type Product = {
   id: string
@@ -130,8 +139,8 @@ export const allProducts: Product[] = [...earrings, ...rings]
 const byCode = (code: string) => allProducts.find((p) => p.code === code)!
 
 export const categories = [
-  { label: "Earrings", href: "/category/earrings", image: "/products/HSER011.jpg", count: `${earrings.length} designs` },
-  { label: "Rings", href: "/category/rings", image: "/products/HSR012.jpg", count: `${rings.length} designs` },
+  { label: "Earrings", href: "/category/earrings", image: "/products/HSER011.jpg", count: `${earrings.length} designs · In stock` },
+  { label: "Rings", href: "/category/rings", image: "/products/HSR012.jpg", count: `${rings.length} designs · In stock` },
 ] as const
 
 /** Four ways into the range — every design belongs to exactly one theme. */
@@ -223,33 +232,12 @@ export const manufacturingHero = {
   alt: "Artisan working at a jewellery-making bench",
 }
 
-/* ───────── Discover the complete looks (shop-the-look hotspots) ───────── */
-
-export type LookHotspot = { x: number; y: number; product: Product }
-
-export const completeLooks: { id: string; title: string; image: string; alt: string; hotspots: LookHotspot[] }[] = [
-  {
-    id: "look-daylight",
-    title: "The Daylight Look",
-    image: u("1611653842967-39eb011b2ca3"),
-    alt: "Model in a white shirt wearing silver earrings",
-    hotspots: [{ x: 51, y: 45, product: byCode("HSER005") }],
-  },
-  {
-    id: "look-evening",
-    title: "The Evening Look",
-    image: u("1632325707710-2bce161b7642"),
-    alt: "Model wearing a sparkling silver stud earring",
-    hotspots: [{ x: 80, y: 23, product: byCode("HSER011") }],
-  },
-]
-
 /* ───────── Jewellery for your special day ───────── */
 
 
 /* ───────── How wholesale enquiries work (no online ordering) ───────── */
 export const enquirySteps = [
-  { step: "01", title: "Shortlist designs", text: "Browse the catalogue and tap “Add to enquiry” on any design — mix as many styles as you like." },
+  { step: "01", title: "Shortlist designs", text: "Browse the catalogue and tap “Add to cart” on any design — mix as many styles as you like." },
   { step: "02", title: "Send your enquiry", text: "Add quantities and your store details, then send it — or share the list on WhatsApp." },
   { step: "03", title: "Receive a quotation", text: "Our trade desk replies within one working day with trade prices, stock and lead times." },
   { step: "04", title: "Confirm & we manufacture", text: "Approve the quotation — ready stock is dispatched, made-to-order pieces go into production." },

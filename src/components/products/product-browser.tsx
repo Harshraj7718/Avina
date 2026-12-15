@@ -1,9 +1,10 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import { ArrowRight, ClipboardList, Search, X } from "lucide-react"
+import { ArrowRight, Search, ShoppingCart, X } from "lucide-react"
 
 import { useEnquiry } from "@/components/enquiry/enquiry-provider"
+import { flyToCart } from "@/lib/fly-to-cart"
 import { ProductCard } from "@/components/home/product-card"
 import { allProducts, collectionThemes, type Product } from "@/data/home"
 import { cn } from "@/lib/utils"
@@ -11,7 +12,7 @@ import { cn } from "@/lib/utils"
 type Filter = "All" | Product["category"]
 const filters: Filter[] = ["All", "Earrings", "Rings"]
 
-/** Full catalogue grid: filter by category, search by name / SKU / collection, add designs to the enquiry list. */
+/** Full catalogue grid: filter by category, search by name / SKU / collection, add designs to the cart. */
 export function ProductBrowser({ initial = "All" }: { initial?: Filter }) {
   const { count, items, addMany, open } = useEnquiry()
   const [filter, setFilter] = useState<Filter>(initial)
@@ -109,11 +110,19 @@ export function ProductBrowser({ initial = "All" }: { initial?: Filter }) {
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-navy/55">
         <p aria-live="polite">
-          Showing {visible.length} design{visible.length === 1 ? "" : "s"}
+          Showing {visible.length} design{visible.length === 1 ? "" : "s"} · In stock
         </p>
         {notAdded.length > 0 && visible.length > 1 && (
-          <button type="button" onClick={() => addMany(visible)} className="footer-link text-[11px] tracking-[0.2em] text-navy uppercase">
-            Add all {visible.length} to enquiry
+          <button type="button" onClick={() => {
+              // send the first few photos on screen into the cart, one after another
+              const photos = [...document.querySelectorAll("main article")].filter((a) => {
+                const r = a.getBoundingClientRect()
+                return r.bottom > 80 && r.top < window.innerHeight - 80
+              })
+              photos.slice(0, 4).forEach((a, i) => flyToCart(a, i * 110))
+              addMany(visible)
+            }} className="footer-link text-[11px] tracking-[0.2em] text-navy uppercase">
+            Add all {visible.length} to cart
           </button>
         )}
       </div>
@@ -144,8 +153,8 @@ export function ProductBrowser({ initial = "All" }: { initial?: Filter }) {
           tabIndex={count ? 0 : -1}
           className="pointer-events-auto inline-flex h-14 items-center gap-4 bg-navy px-7 text-[11px] tracking-[0.22em] text-ivory uppercase shadow-[0_18px_50px_-18px_rgba(10,20,40,0.7)] transition-colors hover:bg-navy-deep"
         >
-          <ClipboardList className="size-4" strokeWidth={1.3} />
-          {count} design{count === 1 ? "" : "s"} in your enquiry
+          <ShoppingCart className="size-4" strokeWidth={1.3} />
+          {count} design{count === 1 ? "" : "s"} in your cart
           <span className="flex items-center gap-2 border-l border-ivory/25 pl-4">
             Review &amp; send <ArrowRight className="size-4" strokeWidth={1.3} />
           </span>

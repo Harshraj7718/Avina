@@ -9,6 +9,7 @@ import { ArrowRight, Check, ClipboardList, Loader2, Minus, Plus, Trash2, X } fro
 
 import { submitEnquiry } from "@/app/actions"
 import { productImage } from "@/data/home"
+import { StockBadge } from "@/components/home/stock-badge"
 import { AccessForm } from "@/components/access/access-form"
 import { WhatsAppIcon } from "@/components/footer/social-icons"
 import { siteConfig } from "@/config/site"
@@ -133,7 +134,7 @@ export function EnquiryDrawer() {
               <div>
                 <p className="text-[10px] tracking-[0.32em] text-navy/50 uppercase">Trade enquiry · no online orders</p>
                 <h2 id="enquiry-title" className="mt-1 font-display text-3xl font-light">
-                  {reference ? "Enquiry received" : "Your enquiry list"}
+                  {reference ? "Enquiry received" : "Your cart"}
                 </h2>
               </div>
               <button
@@ -158,7 +159,7 @@ export function EnquiryDrawer() {
                       <div className="flex items-start gap-4 bg-white/60 p-5">
                         <ClipboardList className="mt-0.5 size-5 shrink-0 text-navy/50" strokeWidth={1.2} />
                         <p className="text-sm leading-relaxed text-navy/70">
-                          No designs added yet. Tap <strong className="font-normal text-navy">“Add to enquiry”</strong> on any
+                          No designs added yet. Tap <strong className="font-normal text-navy">“Add to cart”</strong> on any
                           design — or send a general enquiry below for catalogues, custom manufacturing or private label.
                         </p>
                       </div>
@@ -185,6 +186,7 @@ export function EnquiryDrawer() {
                                       {l.code} · {l.collection}
                                     </p>
                                     <p className="truncate font-lys text-[17px]">{l.name}</p>
+                                    <StockBadge className="mt-1 bg-transparent px-0 py-0 text-navy/70" />
                                   </div>
                                   <button
                                     type="button"
