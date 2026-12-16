@@ -21,7 +21,8 @@ export function ProductCard({ product, className }: { product: Product; classNam
 
   return (
     <article className={cn("group flex flex-col", className)}>
-      <div className="relative aspect-square overflow-hidden bg-[#f3e6e1]">
+      <div className="relative">
+      <div className="relative aspect-square overflow-hidden border border-navy/10 bg-white">
         <button ref={photo} type="button" onClick={() => setZoomed(true)} aria-label={`Enlarge photo of ${product.name}`} className="absolute inset-0 cursor-zoom-in">
           <Image
             src={productImage(product.image, 800)}
@@ -35,6 +36,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
           <Expand className="size-3.5" strokeWidth={1.5} />
         </span>
         <StockBadge className="pointer-events-none absolute top-2 left-2 md:top-3 md:left-3" />
+      </div>
         <button
           type="button"
           onClick={() => {
@@ -44,7 +46,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
           aria-pressed={added}
           aria-label={added ? `Remove ${product.name} from cart` : `Add ${product.name} to cart`}
           className={cn(
-            "absolute inset-x-4 bottom-4 flex h-11 items-center justify-center gap-2 text-[10px] tracking-[0.24em] uppercase transition-all duration-500",
+            "mt-2 flex h-11 w-full items-center justify-center gap-2 border border-navy/20 text-[10px] tracking-[0.24em] uppercase transition-all duration-500 md:absolute md:inset-x-4 md:bottom-4 md:mt-0 md:w-auto md:border-0",
             "translate-y-0 opacity-100 lg:translate-y-3 lg:opacity-0 lg:group-focus-within:translate-y-0 lg:group-focus-within:opacity-100 lg:group-hover:translate-y-0 lg:group-hover:opacity-100",
             added ? "bg-navy text-ivory" : "bg-ivory/95 text-navy hover:bg-navy hover:text-ivory"
           )}

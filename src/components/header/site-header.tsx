@@ -93,8 +93,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 
             {/* Logo */}
             <Link href="/" aria-label="AVINA DIRECT — home" className="flex flex-col items-center leading-none">
-              <AvinaLogo decorative className="w-[128px] md:w-[168px]" />
-              <span className="mt-1.5 font-radiant text-[8px] tracking-[0.5em] opacity-75 md:text-[9px]">DIRECT · 925 SILVER</span>
+              <AvinaLogo decorative variant="compact" className="w-[118px] md:w-[142px]" />
             </Link>
 
             {/* Right */}
@@ -170,8 +169,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
                   <MegaColumn title="Collections" links={megaMenu.collections} className="col-span-3" />
                   <div className="col-span-6 grid grid-cols-2 gap-6">
                     {[
-                      { label: "CZ Earrings", href: "/category/earrings", img: "/products/HSER011.jpg" },
-                      { label: "CZ Rings", href: "/category/rings", img: "/products/HSR012.jpg" },
+                      { label: "CZ Earrings", href: "/category/earrings", img: "/products/HSER011-w.jpg" },
+                      { label: "CZ Rings", href: "/category/rings", img: "/products/HSR012-w.jpg" },
                     ].map((card) => (
                       <Link key={card.href} href={card.href} className="group block">
                         <div className="relative aspect-[4/3] overflow-hidden bg-[#efede9]">
@@ -235,7 +234,7 @@ function AnnouncementBar() {
 
   return (
     <div className="bg-navy text-ivory">
-      <div className="mx-auto flex h-9 max-w-[1600px] items-center justify-between px-3 md:px-10">
+      <div className="mx-auto flex h-11 max-w-[1600px] items-center justify-between px-3 sm:h-9 md:px-10">
         <button type="button" aria-label="Previous announcement" onClick={() => go(-1)} className="opacity-60 hover:opacity-100">
           <ChevronLeft className="size-4" strokeWidth={1.3} />
         </button>
@@ -247,7 +246,7 @@ function AnnouncementBar() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -14, opacity: 0 }}
               transition={{ duration: 0.45, ease }}
-              className="absolute inset-0 truncate px-2 text-center text-[10.5px] leading-9 tracking-[0.06em] md:text-xs md:tracking-[0.08em]"
+              className="absolute inset-0 flex items-center justify-center px-2 text-center text-[10.5px] leading-4 tracking-[0.06em] text-balance md:text-xs md:tracking-[0.08em]"
             >
               {announcements[i]}
             </motion.p>
@@ -284,7 +283,7 @@ function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
             className="absolute inset-y-0 left-0 flex w-full max-w-[520px] flex-col overflow-y-auto bg-ivory text-navy"
           >
             <div className="flex items-center justify-between border-b border-navy/10 px-6 py-5 md:px-10">
-              <AvinaLogo decorative className="w-[104px]" />
+              <AvinaLogo decorative variant="compact" className="w-[108px]" />
               <button type="button" onClick={onClose} aria-label="Close menu" className="grid size-10 place-items-center hover:opacity-60">
                 <X className="size-6" strokeWidth={1.2} />
               </button>

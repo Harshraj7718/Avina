@@ -18,8 +18,7 @@ export default function AccessPage() {
       {/* Brand panel */}
       <section className="relative flex flex-col justify-between bg-navy px-6 py-10 text-ivory md:px-12 md:py-14 lg:min-h-svh lg:px-16">
         <div>
-          <AvinaLogo className="w-[160px] md:w-[210px]" />
-          <p className="mt-2 font-radiant text-[9px] tracking-[0.5em] text-ivory/70">DIRECT · 925 SILVER</p>
+          <AvinaLogo className="w-[220px] md:w-[300px]" />
         </div>
 
         <div className="my-14 max-w-md lg:my-0">

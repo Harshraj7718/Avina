@@ -1,29 +1,21 @@
-import Image from "next/image"
 import Link from "next/link"
 
 import { Check } from "lucide-react"
 
-import { capabilities, manufacturingHero, sectionCopy, stats } from "@/data/home"
+import { capabilities, sectionCopy, stats } from "@/data/home"
 import { AvinaLogo } from "@/components/brand/avina-logo"
+import { FactorySlideshow } from "./factory-slideshow"
 import { ManufacturingSteps } from "./manufacturing-steps"
 import { StatCounter } from "./stat-counter"
 
 export function Manufacturing() {
   return (
-    <section id="manufacturing" aria-labelledby="mfg-title" className="scroll-mt-20 bg-navy text-ivory">
+    <section id="manufacturing" aria-labelledby="mfg-title" className="scroll-mt-20 overflow-x-clip bg-navy text-ivory">
       {/* Intro: editorial split */}
       <div className="mx-auto grid max-w-[1500px] items-center gap-12 px-6 pt-24 pb-20 md:px-10 md:pt-36 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-6 lg:order-2">
-          <div data-clip className="relative aspect-[5/4] overflow-hidden">
-            <div data-parallax="6" className="absolute -inset-y-[8%] inset-x-0">
-              <Image
-                src={`${manufacturingHero.src}?auto=format&fit=crop&w=1600&q=80`}
-                alt={manufacturingHero.alt}
-                fill
-                sizes="(min-width:1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
+          <div data-clip className="relative">
+            <FactorySlideshow />
           </div>
         </div>
         <div data-reveal className="lg:col-span-6 lg:order-1 lg:pr-10">
@@ -34,7 +26,7 @@ export function Manufacturing() {
             <span data-rise className="mt-2 inline-flex items-baseline gap-[0.28em] font-amalfi text-[2.7rem] leading-[1.1] whitespace-nowrap sm:text-[3.1rem] md:text-[4.6rem]">
               Crafted by
               {/* Same wordmark as the header; sr-only text keeps the heading readable as "Crafted by AVINA." */}
-              <AvinaLogo decorative className="w-[2.9em] translate-y-[0.04em] self-baseline" />
+              <AvinaLogo decorative variant="wordmark" className="w-[2.9em] translate-y-[0.02em] self-baseline" />
               <span className="sr-only">{" "}AVINA.</span>
             </span>
             </span>
@@ -64,8 +56,8 @@ export function Manufacturing() {
         <dl data-reveal-stagger className="grid grid-cols-2 border-t border-ivory/15 lg:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="flex flex-col border-b border-ivory/15 py-10 pr-6 lg:border-b-0 lg:border-l lg:pl-10 lg:first:border-l-0 lg:first:pl-0">
-              <dt className="order-2 mt-3 text-[10px] tracking-[0.3em] text-ivory/55 uppercase">{s.label}</dt>
-              <dd className="font-cherie text-4xl sm:text-5xl md:text-6xl">
+              <dt className="order-2 mt-3 text-[10px] tracking-[0.18em] text-ivory/55 uppercase sm:tracking-[0.3em]">{s.label}</dt>
+              <dd className="font-cherie text-[clamp(1.75rem,9.6vw,2.25rem)] sm:text-5xl md:text-6xl">
                 <StatCounter value={s.value} suffix={s.suffix} />
               </dd>
             </div>

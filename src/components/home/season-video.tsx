@@ -69,7 +69,7 @@ export function SeasonVideo() {
         <div data-clip className="relative aspect-[4/5] overflow-hidden bg-navy sm:aspect-[4/3] lg:col-span-8 lg:aspect-auto lg:h-[82vh] lg:max-h-[820px] lg:min-h-[560px]">
           <video
             ref={videoRef}
-            className="absolute inset-0 size-full object-cover object-[70%_50%]"
+            className="absolute inset-0 size-full object-cover"
             src={near ? seasonVideo.src : undefined}
             poster={near ? seasonVideo.poster : undefined}
             muted
@@ -99,7 +99,7 @@ export function SeasonVideo() {
         </div>
 
         {/* Card — overlaps the film on desktop, sits under it on mobile */}
-        <div className="relative z-10 mx-4 -mt-20 sm:mx-10 lg:col-span-4 lg:mx-0 lg:mt-0">
+        <div className="relative z-10 mx-4 mt-4 sm:mx-10 lg:col-span-4 lg:mx-0 lg:mt-0">
           <div
             data-reveal
             className="bg-white px-8 py-12 text-center shadow-[0_30px_60px_-30px_rgba(10,20,40,0.35)] md:px-12 md:py-16 lg:-ml-[30%] lg:px-10 lg:w-[118%] lg:max-w-[520px] lg:shadow-none"

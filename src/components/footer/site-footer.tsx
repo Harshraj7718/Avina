@@ -63,8 +63,9 @@ export async function SiteFooter({ showTrust = true }: { showTrust?: boolean } =
 
           <ul data-reveal-stagger className="grid grid-cols-2 gap-px bg-navy/10 sm:grid-cols-3 lg:grid-cols-6">
             {footerGallery.map((item) => (
-              <li key={item.src} className="group relative aspect-square overflow-hidden bg-sand">
-                <Link href={item.href} className="absolute inset-0 block" aria-label={`View ${item.label} (${item.code})`}>
+              <li key={item.src} className="group relative overflow-hidden bg-ivory sm:aspect-square sm:bg-sand">
+                <Link href={item.href} className="block sm:absolute sm:inset-0" aria-label={`View ${item.label} (${item.code})`}>
+                  <div className="relative aspect-square overflow-hidden bg-sand sm:absolute sm:inset-0 sm:aspect-auto">
                   <div data-gallery-img className="absolute -inset-y-[8%] inset-x-0">
                     <Image
                       src={item.src}
@@ -74,9 +75,10 @@ export async function SiteFooter({ showTrust = true }: { showTrust?: boolean } =
                       className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]"
                     />
                   </div>
-                  <span className="absolute inset-0 bg-gradient-to-t from-navy/75 via-navy/10 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-100" />
+                  </div>
+                  <span className="absolute inset-0 hidden bg-gradient-to-t from-navy/75 via-navy/10 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-100 sm:block" />
                   <StockBadge className="absolute top-2 left-2 md:top-3 md:left-3" />
-                  <span className="absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-5 text-ivory">
+                  <span className="flex items-center justify-between px-3 py-3 text-navy sm:absolute sm:inset-x-0 sm:bottom-0 sm:px-5 sm:pt-0 sm:pb-5 sm:text-ivory">
                     <span className="flex flex-col gap-0.5">
                       <span className="text-[10px] tracking-[0.24em] whitespace-nowrap uppercase opacity-70">{item.code}</span>
                       <span className="text-[11px] tracking-[0.2em] whitespace-nowrap uppercase">{item.label}</span>
@@ -168,8 +170,7 @@ export async function SiteFooter({ showTrust = true }: { showTrust?: boolean } =
             <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
               <div data-reveal className="lg:col-span-4 lg:pr-12">
                 <Link href="/" aria-label="AVINA DIRECT — home" className="inline-flex flex-col">
-                  <AvinaLogo decorative className="w-[124px]" />
-                  <span className="mt-1 text-[9px] tracking-[0.6em] text-ivory/50 uppercase">Direct · 925 Silver</span>
+                  <AvinaLogo decorative className="w-[230px]" />
                 </Link>
                 <p className="mt-6 max-w-xs text-sm leading-relaxed text-ivory/60">{siteConfig.tagline}. Designed for retail, crafted by AVINA.</p>
 
@@ -221,7 +222,7 @@ export async function SiteFooter({ showTrust = true }: { showTrust?: boolean } =
 
             {/* Socials + back to top */}
             <div className="flex flex-col items-start justify-between gap-8 border-t border-ivory/10 py-8 sm:flex-row sm:items-center">
-              <div className="flex items-center gap-6">
+              <div className="flex flex-col items-start gap-4 min-[380px]:flex-row min-[380px]:items-center min-[380px]:gap-6">
                 <span className="text-[10px] tracking-[0.32em] text-ivory/45 uppercase">Follow</span>
                 <ul className="flex items-center gap-2">
                   {siteConfig.socials.map(({ name, href }) => {
@@ -249,7 +250,7 @@ export async function SiteFooter({ showTrust = true }: { showTrust?: boolean } =
           {/* Oversized wordmark */}
           <div aria-hidden className="pointer-events-none select-none overflow-hidden px-4">
             <div data-wordmark className="mx-auto max-w-[1500px] pt-4 text-ivory/[0.07]">
-              <AvinaLogo decorative className="w-full" />
+              <AvinaLogo decorative variant="wordmark" className="w-full" />
             </div>
           </div>
 

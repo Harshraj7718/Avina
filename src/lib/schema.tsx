@@ -12,7 +12,7 @@ export function organizationJsonLd() {
         name: siteConfig.name,
         legalName: siteConfig.legalName,
         url: siteConfig.url,
-        logo: `${siteConfig.url}/icon.png`,
+        logo: `${siteConfig.url}/brand/avina-925-logo.png`,
         description: siteConfig.description,
         foundingDate: String(siteConfig.foundingYear),
         email: contact.email,

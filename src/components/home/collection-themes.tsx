@@ -34,13 +34,14 @@ export function CollectionThemes() {
               <li
                 key={t.id}
                 className={cn(
-                  "group relative min-h-[520px] overflow-hidden bg-[#f3e6e1] transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] lg:min-h-0 lg:basis-0",
+                  "group relative flex flex-col overflow-hidden bg-navy transition-[flex-grow] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] lg:block lg:basis-0 lg:bg-white",
                   open ? "lg:grow-[3.4]" : "lg:grow-[1]",
                 )}
                 onMouseEnter={() => setActive(i)}
                 onFocusCapture={() => setActive(i)}
               >
                 <Link href={`/products#${t.id}`} aria-label={`${t.title} — view ${t.products.length} designs`} className="absolute inset-0 z-10" />
+                <div className="relative aspect-square overflow-hidden bg-white lg:absolute lg:inset-0 lg:aspect-auto">
                 <Image
                   src={productImage(t.cover.image, 1000)}
                   alt=""
@@ -51,9 +52,10 @@ export function CollectionThemes() {
                     open ? "lg:scale-[1.04] lg:grayscale-0" : "lg:scale-[1.25] lg:grayscale",
                   )}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/60 via-55% to-transparent lg:from-navy/90 lg:via-navy/25 lg:via-40%" />
+                </div>
+                <div className="absolute inset-0 hidden bg-gradient-to-t from-navy/90 via-navy/25 via-40% to-transparent lg:block" />
 
-                <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-6 text-ivory md:p-8">
+                <div className="flex flex-col gap-3 p-6 text-ivory md:p-8 lg:absolute lg:inset-x-0 lg:bottom-0">
                   <p className="text-[10px] tracking-[0.3em] opacity-70 uppercase">
                     0{i + 1} · {t.products.length} designs · In stock
                   </p>

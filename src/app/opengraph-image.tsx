@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og"
 
+import { AVINA, DIGITS, RULES, TAGLINE, TM } from "@/components/brand/logo-paths"
+
 export const alt = "AVINA DIRECT — Manufacturer-direct 925 Sterling Silver Jewellery"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
@@ -20,8 +22,15 @@ export default function OpengraphImage() {
           fontFamily: "serif",
         }}
       >
-        <div style={{ fontSize: 132, letterSpacing: 36, fontWeight: 300 }}>AVINA</div>
-        <div style={{ fontSize: 22, letterSpacing: 14, opacity: 0.6, marginTop: 12 }}>DIRECT · 925 SILVER</div>
+        <svg width="620" height="247" viewBox="212 260 880 350" fill="#f7f3ec">
+          <path d={AVINA} />
+          <path d={TM} />
+          <path d={DIGITS} />
+          <path d={TAGLINE} />
+          {RULES.map((r) => (
+            <rect key={r.x} x={r.x} y={r.y} width={r.w} height={r.h} />
+          ))}
+        </svg>
         <div style={{ fontSize: 34, marginTop: 56, fontStyle: "italic", opacity: 0.85 }}>
           Your Jewellery Business. Our Manufacturing Expertise.
         </div>

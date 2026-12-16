@@ -47,7 +47,7 @@ export function ImageZoom({ product, onClose, children }: { product: Product; on
         exit={{ opacity: 0, scale: 0.95 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="relative aspect-square overflow-hidden bg-[#f3e6e1]">
+        <div className="relative aspect-square overflow-hidden bg-white">
           <Image
             src={productImage(product.image, 1600)}
             alt={`${product.name} — ${product.kind}`}

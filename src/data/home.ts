@@ -47,12 +47,12 @@ export const heroSlides = [
  * Mixkit #50782), re-encoded without audio — replace with AVINA's own season film.
  */
 export const seasonVideo = {
-  src: "/videos/silver-production.mp4",
-  poster: "/videos/silver-production-poster.jpg",
-  alt: "A jeweller heating and soldering a piece with a torch at a workshop bench",
+  src: "/videos/factory-film-wide.mp4",
+  poster: "/videos/factory-film-wide-poster.jpg",
+  alt: "Scenes from the factory: melting and casting, grinding, bench work, polishing, machine cutting and plating",
   eyebrow: "Inside our workshop",
   title: "Made by hand, in Rajkot",
-  subtitle: "Watch AVINA 925 silver jewellery in production",
+  subtitle: "Watch our jewellery in production",
   text: "Every design starts at the bench — shaped, soldered and set by skilled hands, then finished, plated and quality-checked before it ships. See how it’s made, then enquire for your range.",
   cta: "See how we make it",
   href: "#manufacturing",
@@ -102,45 +102,45 @@ export const productImage = (image: string, w: number) =>
   image.startsWith("/") ? image : `${image}?auto=format&fit=crop&w=${w}&q=80`
 
 export const earrings: Product[] = [
-  { id: "HSER001", name: "Cupid’s Crush", code: "HSER001", kind: "925 Sterling Silver CZ Heart Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER001.jpg" },
-  { id: "HSER002", name: "Starstruck", code: "HSER002", kind: "CZ Sunburst Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER002.jpg" },
-  { id: "HSER003", name: "Heart on Loop", code: "HSER003", kind: "925 Sterling Silver CZ Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER003.jpg" },
-  { id: "HSER004", name: "Double the Love", code: "HSER004", kind: "925 Sterling Silver CZ Heart Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER004.jpg" },
-  { id: "HSER005", name: "Love Within", code: "HSER005", kind: "925 Sterling Silver CZ Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER005.jpg" },
-  { id: "HSER006", name: "Petal Pop", code: "HSER006", kind: "925 Sterling Silver CZ Floral Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER006.jpg" },
-  { id: "HSER007", name: "Love Hug", code: "HSER007", kind: "925 Sterling Silver CZ Heart Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER007.jpg" },
-  { id: "HSER008", name: "Love in Motion", code: "HSER008", kind: "925 Sterling Silver CZ Heart Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER008.jpg" },
-  { id: "HSER009", name: "Nova Medallion", code: "HSER009", kind: "925 Sterling Silver CZ Stud Earrings", collection: "The Celestial Edit", category: "Earrings", image: "/products/HSER009.jpg" },
-  { id: "HSER010", name: "Angel Glow", code: "HSER010", kind: "925 Sterling Silver CZ Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER010.jpg" },
-  { id: "HSER011", name: "Heartburst", code: "HSER011", kind: "925 Sterling Silver CZ Floral Heart Stud Earrings", collection: "The Love Bloom Edit", category: "Earrings", image: "/products/HSER011.jpg" },
-  { id: "HSER012", name: "Butterfly Effect", code: "HSER012", kind: "925 Sterling Silver CZ Butterfly Stud Earrings", collection: "The Wings Edit", category: "Earrings", image: "/products/HSER012.jpg" },
+  { id: "HSER001", name: "Cupid’s Crush", code: "HSER001", kind: "925 Sterling Silver CZ Heart Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER001-w.jpg" },
+  { id: "HSER002", name: "Starstruck", code: "HSER002", kind: "CZ Sunburst Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER002-w.jpg" },
+  { id: "HSER003", name: "Heart on Loop", code: "HSER003", kind: "925 Sterling Silver CZ Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER003-w.jpg" },
+  { id: "HSER004", name: "Double the Love", code: "HSER004", kind: "925 Sterling Silver CZ Heart Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER004-w.jpg" },
+  { id: "HSER005", name: "Love Within", code: "HSER005", kind: "925 Sterling Silver CZ Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER005-w.jpg" },
+  { id: "HSER006", name: "Petal Pop", code: "HSER006", kind: "925 Sterling Silver CZ Floral Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER006-w.jpg" },
+  { id: "HSER007", name: "Love Hug", code: "HSER007", kind: "925 Sterling Silver CZ Heart Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER007-w.jpg" },
+  { id: "HSER008", name: "Love in Motion", code: "HSER008", kind: "925 Sterling Silver CZ Heart Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER008-w.jpg" },
+  { id: "HSER009", name: "Nova Medallion", code: "HSER009", kind: "925 Sterling Silver CZ Stud Earrings", collection: "The Celestial Edit", category: "Earrings", image: "/products/HSER009-w.jpg" },
+  { id: "HSER010", name: "Angel Glow", code: "HSER010", kind: "925 Sterling Silver CZ Stud Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER010-w.jpg" },
+  { id: "HSER011", name: "Heartburst", code: "HSER011", kind: "925 Sterling Silver CZ Floral Heart Stud Earrings", collection: "The Love Bloom Edit", category: "Earrings", image: "/products/HSER011-w.jpg" },
+  { id: "HSER012", name: "Butterfly Effect", code: "HSER012", kind: "925 Sterling Silver CZ Butterfly Stud Earrings", collection: "The Wings Edit", category: "Earrings", image: "/products/HSER012-w.jpg" },
 ]
 
 export const rings: Product[] = [
-  { id: "HSR001", name: "Bloom Drift", code: "HSR001", kind: "925 Sterling Silver CZ Floral Ring", collection: "The Bloom Edit", category: "Rings", image: "/products/HSR001.jpg" },
-  { id: "HSR002", name: "Eternal Twist", code: "HSR002", kind: "925 Sterling Silver CZ Infinity Ring", collection: "The Forever Edit", category: "Rings", image: "/products/HSR002.jpg" },
-  { id: "HSR003", name: "Sparkle Sway", code: "HSR003", kind: "925 Sterling Silver CZ Crossover Ring", collection: "The Statement Edit", category: "Rings", image: "/products/HSR003.jpg" },
-  { id: "HSR004", name: "Deco Royale", code: "HSR004", kind: "925 Sterling Silver CZ Filigree Statement Ring", collection: "The Royale Edit", category: "Rings", image: "/products/HSR004.jpg" },
-  { id: "HSR005", name: "Crossover Crush", code: "HSR005", kind: "925 Sterling Silver CZ Statement Ring", collection: "The Statement Edit", category: "Rings", image: "/products/HSR005.jpg" },
-  { id: "HSR006", name: "Dazzle Drift", code: "HSR006", kind: "925 Sterling Silver CZ Sculptural Ring", collection: "The Statement Edit", category: "Rings", image: "/products/HSR006.jpg" },
-  { id: "HSR007", name: "Heart Halo", code: "HSR007", kind: "925 Sterling Silver CZ Heart Ring", collection: "The Love Edit", category: "Rings", image: "/products/HSR007.jpg" },
-  { id: "HSR008", name: "Marquise Muse", code: "HSR008", kind: "925 Sterling Silver CZ Pavé Ring", collection: "The Signature Edit", category: "Rings", image: "/products/HSR008.jpg" },
-  { id: "HSR009", name: "Celeste Flow", code: "HSR009", kind: "925 Sterling Silver CZ Crossover Ring", collection: "The Celeste Collection", category: "Rings", image: "/products/HSR009.jpg" },
-  { id: "HSR010", name: "Orbit Kiss", code: "HSR010", kind: "925 Sterling Silver CZ Spiral Ring", collection: "The Celestial Collection", category: "Rings", image: "/products/HSR010.jpg" },
-  { id: "HSR011", name: "Starfall", code: "HSR011", kind: "925 Sterling Silver CZ Floating Cluster Ring", collection: "The Celestial Collection", category: "Rings", image: "/products/HSR011.jpg" },
-  { id: "HSR012", name: "Bloomfinity", code: "HSR012", kind: "925 Sterling Silver Floral CZ Ring", collection: "The Floral Luxe Collection", category: "Rings", image: "/products/HSR012.jpg" },
-  { id: "HSR013", name: "Arabesque", code: "HSR013", kind: "925 Sterling Silver CZ Scrollwork Ring", collection: "The Royal Elegance Collection", category: "Rings", image: "/products/HSR013.jpg" },
-  { id: "HSR014", name: "Vineora", code: "HSR014", kind: "925 Sterling Silver CZ Botanical Vine Ring", collection: "The Botanical Luxe Collection", category: "Rings", image: "/products/HSR014.jpg" },
-  { id: "HSR015", name: "Ivyelle", code: "HSR015", kind: "925 Sterling Silver CZ Double Row Leaf Ring", collection: "The Botanical Luxe Collection", category: "Rings", image: "/products/HSR015.jpg" },
-  { id: "HSR016", name: "Aurelle", code: "HSR016", kind: "925 Sterling Silver Double Pavé Openwork Ring", collection: "The Celestial Elegance Collection", category: "Rings", image: "/products/HSR016.jpg" },
+  { id: "HSR001", name: "Bloom Drift", code: "HSR001", kind: "925 Sterling Silver CZ Floral Ring", collection: "The Bloom Edit", category: "Rings", image: "/products/HSR001-w.jpg" },
+  { id: "HSR002", name: "Eternal Twist", code: "HSR002", kind: "925 Sterling Silver CZ Infinity Ring", collection: "The Forever Edit", category: "Rings", image: "/products/HSR002-w.jpg" },
+  { id: "HSR003", name: "Sparkle Sway", code: "HSR003", kind: "925 Sterling Silver CZ Crossover Ring", collection: "The Statement Edit", category: "Rings", image: "/products/HSR003-w.jpg" },
+  { id: "HSR004", name: "Deco Royale", code: "HSR004", kind: "925 Sterling Silver CZ Filigree Statement Ring", collection: "The Royale Edit", category: "Rings", image: "/products/HSR004-w.jpg" },
+  { id: "HSR005", name: "Crossover Crush", code: "HSR005", kind: "925 Sterling Silver CZ Statement Ring", collection: "The Statement Edit", category: "Rings", image: "/products/HSR005-w.jpg" },
+  { id: "HSR006", name: "Dazzle Drift", code: "HSR006", kind: "925 Sterling Silver CZ Sculptural Ring", collection: "The Statement Edit", category: "Rings", image: "/products/HSR006-w.jpg" },
+  { id: "HSR007", name: "Heart Halo", code: "HSR007", kind: "925 Sterling Silver CZ Heart Ring", collection: "The Love Edit", category: "Rings", image: "/products/HSR007-w.jpg" },
+  { id: "HSR008", name: "Marquise Muse", code: "HSR008", kind: "925 Sterling Silver CZ Pavé Ring", collection: "The Signature Edit", category: "Rings", image: "/products/HSR008-w.jpg" },
+  { id: "HSR009", name: "Celeste Flow", code: "HSR009", kind: "925 Sterling Silver CZ Crossover Ring", collection: "The Celeste Collection", category: "Rings", image: "/products/HSR009-w.jpg" },
+  { id: "HSR010", name: "Orbit Kiss", code: "HSR010", kind: "925 Sterling Silver CZ Spiral Ring", collection: "The Celestial Collection", category: "Rings", image: "/products/HSR010-w.jpg" },
+  { id: "HSR011", name: "Starfall", code: "HSR011", kind: "925 Sterling Silver CZ Floating Cluster Ring", collection: "The Celestial Collection", category: "Rings", image: "/products/HSR011-w.jpg" },
+  { id: "HSR012", name: "Bloomfinity", code: "HSR012", kind: "925 Sterling Silver Floral CZ Ring", collection: "The Floral Luxe Collection", category: "Rings", image: "/products/HSR012-w.jpg" },
+  { id: "HSR013", name: "Arabesque", code: "HSR013", kind: "925 Sterling Silver CZ Scrollwork Ring", collection: "The Royal Elegance Collection", category: "Rings", image: "/products/HSR013-w.jpg" },
+  { id: "HSR014", name: "Vineora", code: "HSR014", kind: "925 Sterling Silver CZ Botanical Vine Ring", collection: "The Botanical Luxe Collection", category: "Rings", image: "/products/HSR014-w.jpg" },
+  { id: "HSR015", name: "Ivyelle", code: "HSR015", kind: "925 Sterling Silver CZ Double Row Leaf Ring", collection: "The Botanical Luxe Collection", category: "Rings", image: "/products/HSR015-w.jpg" },
+  { id: "HSR016", name: "Aurelle", code: "HSR016", kind: "925 Sterling Silver Double Pavé Openwork Ring", collection: "The Celestial Elegance Collection", category: "Rings", image: "/products/HSR016-w.jpg" },
 ]
 
 export const allProducts: Product[] = [...earrings, ...rings]
 const byCode = (code: string) => allProducts.find((p) => p.code === code)!
 
 export const categories = [
-  { label: "Earrings", href: "/category/earrings", image: "/products/HSER011.jpg", count: `${earrings.length} designs · In stock` },
-  { label: "Rings", href: "/category/rings", image: "/products/HSR012.jpg", count: `${rings.length} designs · In stock` },
+  { label: "Earrings", href: "/category/earrings", image: "/products/HSER011-w.jpg", count: `${earrings.length} designs · In stock` },
+  { label: "Rings", href: "/category/rings", image: "/products/HSR012-w.jpg", count: `${rings.length} designs · In stock` },
 ] as const
 
 /** Four ways into the range — every design belongs to exactly one theme. */
@@ -191,12 +191,16 @@ export const advantages = [
 ]
 
 export const manufacturingSteps = [
-  { step: "01", title: "Casting", text: "Precision lost-wax casting in certified 925 sterling silver alloy, batch-tested for purity.", image: "/process/casting.jpg", alt: "Molten metal pouring from a crucible during casting" },
-  { step: "02", title: "Finishing", text: "Sprues removed, edges filed and every surface hand-shaped at the jeweller's bench.", image: "/process/finishing.jpg", alt: "A jeweller filing a metal piece at the finishing bench" },
-  { step: "03", title: "Polishing", text: "Multi-stage tumbling and hand polishing for a clean, mirror-bright surface.", image: "/process/polishing.jpg", alt: "Hands polishing a silver chain with a rotary tool" },
-  { step: "04", title: "Plating", text: "Rhodium, gold and oxidised finishes applied in-house for lasting colour and shine.", image: "/process/plating.jpg", alt: "Gloved hands holding a ring at the plating station" },
-  { step: "05", title: "Quality Control", text: "Purity, weight, stone-setting, clasp and finish checks on every piece before dispatch.", image: "/process/quality-loupe.jpg", alt: "A jeweller holding a silver ring and a loupe for the final quality check" },
-  { step: "06", title: "Production & Dispatch", text: "Ready stock on bestsellers, scheduled production runs and secure packing for pan-India delivery.", image: "/process/avina-packaging.jpg", alt: "AVINA Direct 925 Silver branded packaging: shopping bag, ribboned gift box and ring box" },
+  { step: "01", title: "Sketch", text: "Idea and design concepts brought to life.", image: "/process/sketch-hd.jpg", alt: "A designer sketching jewellery designs, with prototypes on the desk", color: false },
+  { step: "02", title: "CAD", text: "Precise digital modelling for accuracy and production readiness.", image: "/process/cad.jpg", alt: "The earring design modelled in CAD on a laptop screen", color: false },
+  { step: "03", title: "3D Mould", text: "High-precision 3D printing for master moulds and production.", image: "/process/mould.jpg", alt: "3D-printed master moulds of the earrings", color: false },
+  { step: "04", title: "Wax Injection", text: "Wax patterns created through injection for exact production.", image: "/process/wax-injection.jpg", alt: "Purple wax patterns being formed by an injection nozzle", color: true },
+  { step: "05", title: "Diamond Setting", text: "Skilled stone setting on wax patterns for secure and precise placement.", image: "/process/stone-setting-hd.jpg", alt: "Tweezers holding a stone above a ring set in a bench vice", color: false },
+  { step: "06", title: "Casting (Lost Wax)", text: "Lost-wax casting in certified 925 sterling silver alloy for detail and purity.", image: "/process/casting-hd.jpg", alt: "Molten metal being poured from a ladle into moulds", color: false },
+  { step: "07", title: "Filing", text: "Removal of sprues and refining of shape and details by hand.", image: "/process/filing-hd.jpg", alt: "A jeweller filing a piece against the bench peg", color: false },
+  { step: "08", title: "Polishing", text: "Multi-stage polishing for a smooth, bright finish.", image: "/process/polishing-hd.jpg", alt: "A ring being polished with a rotary tool", color: false },
+  { step: "09", title: "Rhodium Plating", text: "Rhodium plating for enhanced shine, durability and tarnish resistance.", image: "/process/rhodium-plating.jpg", alt: "Earrings suspended over the rhodium plating bath", color: false },
+  { step: "10", title: "Quality Check", text: "Final inspection for purity, finish, stone security and overall quality before dispatch.", image: "/process/quality-hd.jpg", alt: "A ring being checked with a jeweller's loupe", color: false },
 ] as const
 
 /** Production capabilities — TODO: confirm figures with AVINA. */
@@ -227,10 +231,19 @@ export const partnerImage = {
   alt: "Hands wearing fine silver rings and a delicate necklace against black",
 }
 
-export const manufacturingHero = {
-  src: u("1772442126046-29faff1ad234"),
-  alt: "Artisan working at a jewellery-making bench",
-}
+/** One still from each factory video, in production order. */
+export const factorySlides = [
+  { image: "/process/factory-01.jpg", label: "Melting", alt: "A crucible of molten metal held over the casting machine" },
+  { image: "/process/factory-02.jpg", label: "Casting", alt: "A worker operating the casting machine" },
+  { image: "/process/factory-03.jpg", label: "Opening the moulds", alt: "A worker breaking out castings at a press" },
+  { image: "/process/factory-04.jpg", label: "Cast trees", alt: "A hand holding freshly cast pieces on their trees" },
+  { image: "/process/factory-05.jpg", label: "Grinding", alt: "Hands trimming a piece on a grinding wheel" },
+  { image: "/process/factory-06.jpg", label: "Bench work", alt: "Hands working on a piece at the bench" },
+  { image: "/process/factory-07.jpg", label: "Polishing", alt: "Gloved hands polishing a ring on a wheel" },
+  { image: "/process/factory-08.jpg", label: "Detailing", alt: "A craftsman detailing a piece with a hand tool" },
+  { image: "/process/factory-09.jpg", label: "Machine cutting", alt: "A bangle being cut on a machine" },
+  { image: "/process/factory-10.jpg", label: "Plating", alt: "Pieces being lowered into the plating tanks" },
+] as const
 
 /* ───────── Jewellery for your special day ───────── */
 

@@ -101,11 +101,11 @@ export const legalLinks: FooterLink[] = [
 
 /** Lifestyle / product imagery used in the footer gallery (Unsplash, free licence). */
 export const footerGallery = [
-  { src: "/products/HSER001.jpg", alt: "Cupid’s Crush — 925 sterling silver CZ heart earrings", label: "Cupid’s Crush", code: "HSER001", href: "/category/earrings" },
-  { src: "/products/HSR004.jpg", alt: "Deco Royale — 925 sterling silver CZ filigree ring", label: "Deco Royale", code: "HSR004", href: "/category/rings" },
-  { src: "/products/HSER011.jpg", alt: "Heartburst — 925 sterling silver CZ floral heart stud earrings", label: "Heartburst", code: "HSER011", href: "/category/earrings" },
-  { src: "/products/HSR009.jpg", alt: "Celeste Flow — 925 sterling silver CZ crossover ring", label: "Celeste Flow", code: "HSR009", href: "/category/rings" },
-  { src: "/products/HSER012.jpg", alt: "Butterfly Effect — 925 sterling silver CZ butterfly stud earrings", label: "Butterfly Effect", code: "HSER012", href: "/category/earrings" },
-  { src: "/products/HSR014.jpg", alt: "Vineora — 925 sterling silver CZ botanical vine ring", label: "Vineora", code: "HSR014", href: "/category/rings" },
+  { src: "/products/HSER001-w.jpg", alt: "Cupid’s Crush — 925 sterling silver CZ heart earrings", label: "Cupid’s Crush", code: "HSER001", href: "/category/earrings" },
+  { src: "/products/HSR004-w.jpg", alt: "Deco Royale — 925 sterling silver CZ filigree ring", label: "Deco Royale", code: "HSR004", href: "/category/rings" },
+  { src: "/products/HSER011-w.jpg", alt: "Heartburst — 925 sterling silver CZ floral heart stud earrings", label: "Heartburst", code: "HSER011", href: "/category/earrings" },
+  { src: "/products/HSR009-w.jpg", alt: "Celeste Flow — 925 sterling silver CZ crossover ring", label: "Celeste Flow", code: "HSR009", href: "/category/rings" },
+  { src: "/products/HSER012-w.jpg", alt: "Butterfly Effect — 925 sterling silver CZ butterfly stud earrings", label: "Butterfly Effect", code: "HSER012", href: "/category/earrings" },
+  { src: "/products/HSR014-w.jpg", alt: "Vineora — 925 sterling silver CZ botanical vine ring", label: "Vineora", code: "HSR014", href: "/category/rings" },
 ] as const
 
