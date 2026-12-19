@@ -38,6 +38,7 @@ export function flyToCart(source: Element | null | undefined, delay = 0) {
     zIndex: "200",
     pointerEvents: "none",
     backgroundImage: `url("${img.currentSrc || img.src}")`,
+    filter: "grayscale(1)",
     backgroundSize: "cover",
     backgroundPosition: "center",
     boxShadow: "0 24px 60px -20px rgba(10,20,40,0.55)",

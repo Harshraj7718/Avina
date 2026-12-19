@@ -50,3 +50,27 @@ export async function verifyAccess(token: string | undefined): Promise<AccessPro
     return null
   }
 }
+
+/* ───────── Trade-desk (owner) session for the private enquiries page ───────── */
+
+export const ADMIN_COOKIE = "avina-admin"
+export const ADMIN_MAX_AGE = 60 * 60 * 8
+
+export async function signAdmin(): Promise<string> {
+  const payload = b64url(enc.encode(JSON.stringify({ role: "admin", exp: Date.now() + ADMIN_MAX_AGE * 1000 })))
+  const sig = await crypto.subtle.sign("HMAC", await key(), enc.encode(payload))
+  return `${payload}.${b64url(sig)}`
+}
+
+export async function verifyAdmin(token: string | undefined): Promise<boolean> {
+  if (!token) return false
+  const [payload, sig] = token.split(".")
+  if (!payload || !sig) return false
+  try {
+    if (!(await crypto.subtle.verify("HMAC", await key(), fromB64url(sig), enc.encode(payload)))) return false
+    const data = JSON.parse(new TextDecoder().decode(fromB64url(payload)))
+    return data.role === "admin" && typeof data.exp === "number" && data.exp > Date.now()
+  } catch {
+    return false
+  }
+}

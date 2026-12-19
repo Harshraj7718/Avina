@@ -3,6 +3,8 @@
 import { cookies } from "next/headers"
 
 import { ACCESS_COOKIE, ACCESS_MAX_AGE, signAccess, verifyAccess } from "@/lib/access"
+import { adminConfigured } from "@/lib/shopify/admin"
+import { recordEnquiry, upsertBuyer } from "@/lib/shopify/enquiries"
 import { accessSchema, CARD_MAX_BYTES, CARD_TYPES, enquirySchema, tradeNewsletterSchema } from "@/lib/validation"
 
 export type ActionResult = { ok: true } | { ok: false; error: string }
@@ -40,8 +42,18 @@ export async function submitEnquiry(input: unknown): Promise<EnquiryResult> {
   const stamp = `${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`
   const reference = `ENQ-${stamp}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`
 
-  // TODO: deliver to the trade desk — e.g. email via Resend, a Zoho/HubSpot CRM lead,
-  // or a Google Sheet — including parsed.data.items (design codes + quantities).
+  // Saved in Shopify as a draft order (the quotation request) linked to the buyer's customer record.
+  if (adminConfigured()) {
+    try {
+      await recordEnquiry(parsed.data, reference)
+    } catch (err) {
+      console.error("Could not save enquiry to Shopify", err)
+      return { ok: false, error: "We couldn't save your enquiry just now. Please try again in a moment, or message us on WhatsApp." }
+    }
+    return { ok: true, reference }
+  }
+
+  // Shopify not connected yet: enquiry is accepted but not stored anywhere.
   await new Promise((r) => setTimeout(r, 700))
   return { ok: true, reference }
 }
@@ -75,7 +87,15 @@ export async function registerRetailer(formData: FormData): Promise<ActionResult
     // TODO: store the file (S3 / Cloudflare R2 / Vercel Blob) and attach it to the profile.
   }
 
-  // TODO: save the profile and notify the trade desk (email / CRM) for approval.
+  // Create the buyer's customer record in Shopify. Never blocks registration if Shopify is unreachable.
+  if (adminConfigured()) {
+    try {
+      await upsertBuyer(parsed.data)
+    } catch (err) {
+      console.error("Could not save buyer to Shopify", err)
+    }
+  }
+
   const { name, businessName, gstin } = parsed.data
   const store = await cookies()
   store.set(ACCESS_COOKIE, await signAccess({ name, businessName, gstin }), {

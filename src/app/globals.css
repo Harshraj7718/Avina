@@ -299,3 +299,10 @@ html:has(.site-preloader) .hero-rise { animation-play-state: paused; }
 @keyframes preloader-fade-out { to { opacity: 0; } }
 
 @keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 0.85; transform: none; } }
+
+/* All photography and film in black and white. Delete this block to bring colour back.
+   Unlayered, so it also wins over per-image grayscale-0 utilities. */
+img,
+video {
+  filter: grayscale(1);
+}
