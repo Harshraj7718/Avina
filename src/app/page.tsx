@@ -15,7 +15,8 @@ import { PartnerCta } from "@/components/home/partner-cta"
 import { TrustService } from "@/components/home/trust-service"
 import { FactoryPromise } from "@/components/home/factory-promise"
 import { JsonLd } from "@/lib/schema"
-import { allProducts, categories } from "@/data/home"
+import { categories } from "@/data/home"
+import { getCatalog } from "@/lib/catalog"
 import { siteConfig } from "@/config/site"
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 }
 
-const homeJsonLd = {
+const homeJsonLd = (products: Awaited<ReturnType<typeof getCatalog>>["products"]) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -39,7 +40,7 @@ const homeJsonLd = {
     {
       "@type": "ItemList",
       name: "AVINA 925 wholesale designs",
-      itemListElement: allProducts.map((p, i) => ({
+      itemListElement: products.map((p, i) => ({
         "@type": "ListItem",
         position: i + 1,
         item: {
@@ -52,18 +53,19 @@ const homeJsonLd = {
           material: "925 Sterling Silver, rhodium plated, CZ stones",
           weight: { "@type": "QuantitativeValue", value: 2, unitCode: "GRM" },
           countryOfOrigin: { "@type": "Country", name: "India" },
-          offers: { "@type": "Offer", availability: "https://schema.org/InStock", businessFunction: "http://purl.org/goodrelations/v1#Sell" },
+          offers: { "@type": "Offer", availability: p.inStock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock", businessFunction: "http://purl.org/goodrelations/v1#Sell" },
           brand: { "@type": "Brand", name: "AVINA" },
         },
       })),
     },
   ],
-}
+})
 
-export default function Home() {
+export default async function Home() {
+  const { products, earrings, rings, themes } = await getCatalog()
   return (
     <>
-      <JsonLd data={homeJsonLd} />
+      <JsonLd data={homeJsonLd(products)} />
       <SiteHeader overlay />
       <ScrollReveal>
         <main id="main">
@@ -73,9 +75,9 @@ export default function Home() {
           {/* Factory-direct promise */}
           <FactoryPromise />
           {/* 2 — Browse by category */}
-          <CategoryGrid />
+          <CategoryGrid counts={{ Earrings: earrings.length, Rings: rings.length }} />
           {/* 3 — Wholesale catalogue: new arrivals / bestsellers */}
-          <ProductShowcase />
+          <ProductShowcase earrings={earrings} rings={rings} />
           {/* 4 — Manufacturing & craftsmanship */}
           <Manufacturing />
           {/* 5 — How wholesale enquiries work (no online ordering) */}
@@ -83,7 +85,7 @@ export default function Home() {
           {/* 6 — Why AVINA Direct */}
           <WhyAvina />
           {/* 7 — Collections & campaigns: banners, season film, complete sets, bridal range */}
-          <CollectionThemes />
+          <CollectionThemes themes={themes} />
           <SeasonVideo />
           {/* 8 — Retail partner CTA */}
           <PartnerCta />

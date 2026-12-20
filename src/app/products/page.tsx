@@ -3,13 +3,15 @@ import type { Metadata } from "next"
 import { SiteHeader } from "@/components/header/site-header"
 import { SiteFooter } from "@/components/footer/site-footer"
 import { ProductBrowser } from "@/components/products/product-browser"
+import { getCatalog } from "@/lib/catalog"
 
 export const metadata: Metadata = {
   title: "All designs",
   description: "Every AVINA 925 sterling silver earring and ring design. Add designs to your cart and send an enquiry for a wholesale quotation.",
 }
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const { products, themes } = await getCatalog()
   return (
     <>
       <SiteHeader />
@@ -23,7 +25,7 @@ export default function ProductsPage() {
               cart and send it as an enquiry — our trade desk replies with trade prices and lead times. No online payment.
             </p>
           </header>
-          <ProductBrowser />
+          <ProductBrowser products={products} themes={themes} />
         </div>
       </main>
       <SiteFooter showTrust={false} />

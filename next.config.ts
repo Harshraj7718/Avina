@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
+    ],
     formats: ["image/avif", "image/webp"],
     // Optimised images are cached in the browser / CDN for 31 days instead of 4 hours
     minimumCacheTTL: 60 * 60 * 24 * 31,
@@ -18,6 +21,7 @@ const nextConfig: NextConfig = {
       headers: [{ key: "Cache-Control", value: media }],
     }))
   },
+  serverExternalPackages: ["@electric-sql/pglite", "pg"],
   compress: true,
   poweredByHeader: false,
   experimental: { optimizePackageImports: ["lucide-react", "motion", "gsap"] },

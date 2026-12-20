@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils"
 
-/** "In stock" marker shown wherever a design appears. */
-export function StockBadge({ className }: { className?: string }) {
+/** Stock marker shown wherever a design appears (stock is set per design in the admin panel). */
+export function StockBadge({ className, inStock = true }: { className?: string; inStock?: boolean }) {
   return (
     <span
       className={cn(
@@ -9,8 +9,8 @@ export function StockBadge({ className }: { className?: string }) {
         className,
       )}
     >
-      <span className="size-1.5 rounded-full bg-[#1f8a5b]" aria-hidden />
-      In stock
+      <span className={cn("size-1.5 rounded-full", inStock ? "bg-[#1f8a5b]" : "bg-navy/40")} aria-hidden />
+      {inStock ? "In stock" : "Out of stock"}
     </span>
   )
 }

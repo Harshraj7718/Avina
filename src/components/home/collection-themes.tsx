@@ -5,7 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 
-import { collectionThemes, productImage } from "@/data/home"
+import { productImage, type CollectionTheme } from "@/data/home"
 import { cn } from "@/lib/utils"
 import { SectionHeading } from "./section-heading"
 
@@ -14,7 +14,7 @@ import { SectionHeading } from "./section-heading"
  * under the pointer (or keyboard focus) opens to reveal its story and a strip of
  * designs; on mobile every theme is a stacked card. Each links to the filtered catalogue.
  */
-export function CollectionThemes() {
+export function CollectionThemes({ themes }: { themes: CollectionTheme[] }) {
   const [active, setActive] = useState(0)
 
   return (
@@ -28,7 +28,7 @@ export function CollectionThemes() {
         />
 
         <ul className="flex flex-col gap-4 lg:h-[640px] lg:flex-row lg:gap-3" onMouseLeave={() => setActive(0)}>
-          {collectionThemes.map((t, i) => {
+          {themes.map((t, i) => {
             const open = active === i
             return (
               <li

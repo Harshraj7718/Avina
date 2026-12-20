@@ -1,3 +1,6 @@
+import { Suspense } from "react"
+import { PublicOnly } from "@/components/site-chrome"
+import { Tracker } from "@/components/analytics/tracker"
 import type { Metadata, Viewport } from "next"
 import {
   Allura,
@@ -133,7 +136,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="flex min-h-full flex-col bg-ivory text-navy">
-        <SitePreloader />
+        <Suspense fallback={null}>
+          <PublicOnly>
+            <SitePreloader />
+          </PublicOnly>
+        </Suspense>
         <a
           href="#main"
           className="sr-only z-[100] bg-navy px-4 py-2 text-ivory focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
@@ -142,7 +149,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <JsonLd data={organizationJsonLd()} />
         <EnquiryProvider>{children}</EnquiryProvider>
-        <CookieConsent />
+        <Suspense fallback={null}>
+          <PublicOnly>
+            <CookieConsent />
+          </PublicOnly>
+          <Tracker />
+        </Suspense>
       </body>
     </html>
   )

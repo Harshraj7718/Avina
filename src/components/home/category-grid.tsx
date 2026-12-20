@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react"
 import { categories, productImage, sectionCopy } from "@/data/home"
 import { SectionHeading } from "./section-heading"
 
-export function CategoryGrid() {
+export function CategoryGrid({ counts }: { counts: { Earrings: number; Rings: number } }) {
   return (
     <section id="categories" aria-labelledby="cat-title" className="scroll-mt-28 bg-ivory py-24 md:py-32">
       <div className="mx-auto max-w-[1500px] px-4 md:px-10">
@@ -34,7 +34,7 @@ export function CategoryGrid() {
                 </div>
                 <div className="mt-5 flex flex-col items-center gap-1 text-center">
                   <h3 className="font-precieuse text-[17px] tracking-[0.06em] text-navy md:text-xl">{c.label}</h3>
-                  <p className="text-xs text-navy/50">{c.count}</p>
+                  <p className="text-xs text-navy/50">{counts[c.label]} designs</p>
                 </div>
               </Link>
             </li>

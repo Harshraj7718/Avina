@@ -5,16 +5,15 @@ import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
 import { ArrowLeft, ArrowRight } from "lucide-react"
 
-import { earrings, rings } from "@/data/home"
+import type { Product } from "@/data/home"
 import { cn } from "@/lib/utils"
 import { ProductCard } from "./product-card"
 
-const tabs = [
-  { id: "earrings", label: "Earrings", products: earrings, href: "/category/earrings" },
-  { id: "rings", label: "Rings", products: rings, href: "/category/rings" },
-] as const
-
-export function ProductShowcase() {
+export function ProductShowcase({ earrings, rings }: { earrings: Product[]; rings: Product[] }) {
+  const tabs = [
+    { id: "earrings", label: "Earrings", products: earrings, href: "/category/earrings" },
+    { id: "rings", label: "Rings", products: rings, href: "/category/rings" },
+  ] as const
   const [active, setActive] = useState<(typeof tabs)[number]["id"]>("earrings")
   const scroller = useRef<HTMLDivElement>(null)
   const tab = tabs.find((t) => t.id === active)!
@@ -61,7 +60,7 @@ export function ProductShowcase() {
 
         <div className="mt-10 mb-8 flex items-center justify-between md:mt-14">
           <p className="text-xs text-navy/55">
-            {tab.products.length} CZ designs in 925 sterling silver · all in stock · enquire for any mix, low MOQ per design
+            {tab.products.length} CZ designs in 925 sterling silver · enquire for any mix, low MOQ per design
           </p>
           <div className="flex gap-2">
             <ArrowButton label="Previous products" onClick={() => scrollBy(-1)}>

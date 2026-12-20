@@ -95,11 +95,13 @@ export type Product = {
   category: "Earrings" | "Rings"
   /** Local path in /public/products (or a remote URL) */
   image: string
+  /** Stock flag set in the admin panel; undefined means in stock. */
+  inStock?: boolean
 }
 
 /** Local product photos are served as-is; remote (Unsplash) images get size params. */
 export const productImage = (image: string, w: number) =>
-  image.startsWith("/") ? image : `${image}?auto=format&fit=crop&w=${w}&q=80`
+  image.includes("images.unsplash.com") ? `${image}?auto=format&fit=crop&w=${w}&q=80` : image
 
 export const earrings: Product[] = [
   { id: "HSER001", name: "Cupid’s Crush", code: "HSER001", kind: "925 Sterling Silver CZ Heart Earrings", collection: "CZ Collection", category: "Earrings", image: "/products/HSER001-w.jpg" },
@@ -144,7 +146,7 @@ export const categories = [
 ] as const
 
 /** Four ways into the range — every design belongs to exactly one theme. */
-export const collectionThemes = [
+export const themeDefs = [
   {
     id: "love",
     title: "The Love Edit",
@@ -177,9 +179,13 @@ export const collectionThemes = [
     cover: "HSR004",
     codes: ["HSR002", "HSR003", "HSR004", "HSR005", "HSR006", "HSR008", "HSR013"],
   },
-].map((t) => ({ ...t, cover: byCode(t.cover), products: t.codes.map(byCode) }))
+] as const
 
-export type CollectionTheme = (typeof collectionThemes)[number]
+/** Static fallback (used when no database is configured). The live catalogue comes from src/lib/catalog.ts. */
+export const collectionThemes = themeDefs.map((t) => ({ ...t, cover: byCode(t.cover), products: t.codes.map(byCode) }))
+
+export type ThemeDef = (typeof themeDefs)[number]
+export type CollectionTheme = Omit<ThemeDef, "codes" | "cover"> & { cover: Product; products: Product[] }
 
 export const advantages = [
   { title: "Manufacturer-direct pricing", text: "No middlemen between our workshop and your counter — better landed cost, healthier margins." },

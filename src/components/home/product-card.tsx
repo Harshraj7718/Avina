@@ -15,6 +15,7 @@ import { StockBadge } from "./stock-badge"
 export function ProductCard({ product, className }: { product: Product; className?: string }) {
   const { toggle, has } = useEnquiry()
   const added = has(product.id)
+  const soldOut = product.inStock === false
   const [zoomed, setZoomed] = useState(false)
   const photo = useRef<HTMLButtonElement>(null)
   const closeZoom = useCallback(() => setZoomed(false), [])
@@ -35,7 +36,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
         <span className="pointer-events-none absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-ivory/90 text-navy md:top-3 md:right-3" aria-hidden>
           <Expand className="size-3.5" strokeWidth={1.5} />
         </span>
-        <StockBadge className="pointer-events-none absolute top-2 left-2 md:top-3 md:left-3" />
+        <StockBadge inStock={product.inStock !== false} className="pointer-events-none absolute top-2 left-2 md:top-3 md:left-3" />
       </div>
         <button
           type="button"
@@ -44,8 +45,10 @@ export function ProductCard({ product, className }: { product: Product; classNam
             toggle(product)
           }}
           aria-pressed={added}
+          disabled={soldOut && !added}
           aria-label={added ? `Remove ${product.name} from cart` : `Add ${product.name} to cart`}
           className={cn(
+            "disabled:cursor-not-allowed disabled:opacity-50",
             "mt-2 flex h-11 w-full items-center justify-center gap-2 border border-navy/20 text-[10px] tracking-[0.24em] uppercase transition-all duration-500 md:absolute md:inset-x-4 md:bottom-4 md:mt-0 md:w-auto md:border-0",
             "translate-y-0 opacity-100 lg:translate-y-3 lg:opacity-0 lg:group-focus-within:translate-y-0 lg:group-focus-within:opacity-100 lg:group-hover:translate-y-0 lg:group-hover:opacity-100",
             added ? "bg-navy text-ivory" : "bg-ivory/95 text-navy hover:bg-navy hover:text-ivory"
@@ -61,7 +64,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
               className="flex items-center gap-2"
             >
               {added ? <Check className="size-3.5" strokeWidth={1.6} /> : <Plus className="size-3.5" strokeWidth={1.6} />}
-              {added ? "In cart" : "Add to cart"}
+              {added ? "In cart" : soldOut ? "Out of stock" : "Add to cart"}
             </motion.span>
           </AnimatePresence>
         </button>

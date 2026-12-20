@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { SiteHeader } from "@/components/header/site-header"
 import { SiteFooter } from "@/components/footer/site-footer"
 import { ProductBrowser } from "@/components/products/product-browser"
+import { getCatalog } from "@/lib/catalog"
 
 const categories = { earrings: "Earrings", rings: "Rings" } as const
 type Slug = keyof typeof categories
@@ -24,6 +25,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
   const { slug } = await params
   const name = categories[slug as Slug]
   if (!name) notFound()
+  const { products, themes } = await getCatalog()
 
   return (
     <>
@@ -37,7 +39,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
               Add the designs you want to your cart — quantities and details come next, prices are quoted by our trade desk.
             </p>
           </header>
-          <ProductBrowser initial={name} />
+          <ProductBrowser products={products} themes={themes} initial={name} />
         </div>
       </main>
       <SiteFooter showTrust={false} />

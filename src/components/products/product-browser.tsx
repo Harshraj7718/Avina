@@ -6,14 +6,15 @@ import { ArrowRight, Search, ShoppingCart, X } from "lucide-react"
 import { useEnquiry } from "@/components/enquiry/enquiry-provider"
 import { flyToCart } from "@/lib/fly-to-cart"
 import { ProductCard } from "@/components/home/product-card"
-import { allProducts, collectionThemes, type Product } from "@/data/home"
+import type { CollectionTheme, Product } from "@/data/home"
+import { track } from "@/lib/track"
 import { cn } from "@/lib/utils"
 
 type Filter = "All" | Product["category"]
 const filters: Filter[] = ["All", "Earrings", "Rings"]
 
 /** Full catalogue grid: filter by category, search by name / SKU / collection, add designs to the cart. */
-export function ProductBrowser({ initial = "All" }: { initial?: Filter }) {
+export function ProductBrowser({ products, themes, initial = "All" }: { products: Product[]; themes: CollectionTheme[]; initial?: Filter }) {
   const { count, items, addMany, open } = useEnquiry()
   const [filter, setFilter] = useState<Filter>(initial)
   const [query, setQuery] = useState("")
@@ -23,12 +24,20 @@ export function ProductBrowser({ initial = "All" }: { initial?: Filter }) {
   useEffect(() => {
     const read = () => {
       const id = window.location.hash.slice(1)
-      setTheme(collectionThemes.some((t) => t.id === id) ? id : null)
+      setTheme(themes.some((t) => t.id === id) ? id : null)
     }
     read()
     window.addEventListener("hashchange", read)
     return () => window.removeEventListener("hashchange", read)
-  }, [])
+  }, [themes])
+
+  // Report what buyers search for (after they stop typing)
+  useEffect(() => {
+    const q = query.trim()
+    if (q.length < 2) return
+    const t = setTimeout(() => track("search", q), 1200)
+    return () => clearTimeout(t)
+  }, [query])
 
   const pickTheme = (id: string | null) => {
     setTheme(id)
@@ -37,19 +46,19 @@ export function ProductBrowser({ initial = "All" }: { initial?: Filter }) {
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return allProducts.filter(
+    return products.filter(
       (p) =>
         (filter === "All" || p.category === filter) &&
-        (!theme || collectionThemes.find((t) => t.id === theme)?.codes.includes(p.code)) &&
+        (!theme || themes.find((t) => t.id === theme)?.products.some((x) => x.code === p.code)) &&
         (!q || [p.name, p.code, p.collection, p.kind].some((t) => t.toLowerCase().includes(q))),
     )
-  }, [filter, query, theme])
+  }, [products, themes, filter, query, theme])
 
   const notAdded = visible.filter((p) => !items.some((l) => l.id === p.id))
   const counts: Record<Filter, number> = {
-    All: allProducts.length,
-    Earrings: allProducts.filter((p) => p.category === "Earrings").length,
-    Rings: allProducts.filter((p) => p.category === "Rings").length,
+    All: products.length,
+    Earrings: products.filter((p) => p.category === "Earrings").length,
+    Rings: products.filter((p) => p.category === "Rings").length,
   }
 
   return (
@@ -92,7 +101,7 @@ export function ProductBrowser({ initial = "All" }: { initial?: Filter }) {
 
       <div className="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by collection">
         <span className="mr-2 text-[10px] tracking-[0.28em] text-navy/50 uppercase">Collection</span>
-        {collectionThemes.map((t) => (
+        {themes.map((t) => (
           <button
             key={t.id}
             type="button"
@@ -110,7 +119,7 @@ export function ProductBrowser({ initial = "All" }: { initial?: Filter }) {
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-navy/55">
         <p aria-live="polite">
-          Showing {visible.length} design{visible.length === 1 ? "" : "s"} · In stock
+          Showing {visible.length} design{visible.length === 1 ? "" : "s"}
         </p>
         {notAdded.length > 0 && visible.length > 1 && (
           <button type="button" onClick={() => {

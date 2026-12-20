@@ -5,13 +5,16 @@ import { Download, Eye } from "lucide-react"
 import { SiteHeader } from "@/components/header/site-header"
 import { SiteFooter } from "@/components/footer/site-footer"
 import { ScrollReveal } from "@/components/motion/scroll-reveal"
-import { earrings, rings } from "@/data/home"
 
 export const metadata: Metadata = {
   title: "Trade catalogues",
   description: "Download the AVINA 925 sterling silver earrings and rings trade catalogues (PDF).",
   robots: { index: false, follow: false },
 }
+
+/** The PDFs are fixed documents, so these counts describe what is printed in them. */
+const earrings = { length: 12 }
+const rings = { length: 16 }
 
 const catalogues = [
   {
