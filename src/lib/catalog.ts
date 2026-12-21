@@ -2,7 +2,7 @@ import "server-only"
 
 import { cacheTag } from "next/cache"
 
-import { allProducts, themeDefs, type CollectionTheme, type Product } from "@/data/home"
+import { allProducts, themeDefs, type CollectionTheme, type Product, type ProductSpecs } from "@/data/home"
 import { dbEnabled, query } from "@/lib/db"
 
 export type Catalog = {
@@ -21,6 +21,7 @@ type ProductRow = {
   theme: string | null
   image: string
   in_stock: boolean
+  specs: ProductSpecs | null
 }
 
 const staticTheme = (code: string) => themeDefs.find((t) => (t.codes as readonly string[]).includes(code))?.id ?? null
@@ -33,10 +34,10 @@ export async function getCatalog(): Promise<Catalog> {
   let rows: (ProductRow)[]
   if (dbEnabled()) {
     rows = await query<ProductRow>(
-      "select code,name,kind,collection,category,theme,image,in_stock from products where visible order by position, id",
+      "select code,name,kind,collection,category,theme,image,in_stock,specs from products where visible order by position, id",
     )
   } else {
-    rows = allProducts.map((p) => ({ ...p, theme: staticTheme(p.code), in_stock: true }))
+    rows = allProducts.map((p) => ({ ...p, theme: staticTheme(p.code), in_stock: true, specs: null }))
   }
 
   const products: Product[] = rows.map((r) => ({
@@ -48,6 +49,7 @@ export async function getCatalog(): Promise<Catalog> {
     category: r.category,
     image: r.image,
     inStock: r.in_stock,
+    specs: r.specs,
   }))
   const themeOf = new Map(rows.map((r) => [r.code, r.theme]))
 

@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
 
 import type { Product } from "@/data/home"
-import type { AccessProfile } from "@/lib/access"
+import type { BuyerAccount } from "@/lib/buyer-types"
 import { EnquiryDrawer } from "./enquiry-drawer"
 
 /**
@@ -28,7 +28,7 @@ type EnquiryContextValue = {
   setQty: (id: string, qty: number) => void
   clear: () => void
   /** undefined = still checking, null = not signed in */
-  account: AccessProfile | null | undefined
+  account: BuyerAccount | null | undefined
   refreshAccount: () => Promise<void>
   isOpen: boolean
   open: () => void
@@ -51,7 +51,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<EnquiryLine[]>([])
   const [loaded, setLoaded] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
-  const [account, setAccount] = useState<AccessProfile | null | undefined>(undefined)
+  const [account, setAccount] = useState<BuyerAccount | null | undefined>(undefined)
 
   const refreshAccount = useCallback(async () => {
     try {

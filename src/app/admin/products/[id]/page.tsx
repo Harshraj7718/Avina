@@ -14,7 +14,7 @@ export default async function EditProduct({ params }: PageProps<"/admin/products
   if (!product) notFound()
   return (
     <div>
-      <h1 className="mb-8 font-display text-3xl font-light">Edit {product.code}</h1>
+      <h1 className="[text-shadow:0_0_18px_rgba(201,204,209,0.35)] mb-8 font-display text-4xl font-light">Edit {product.code}</h1>
       <ProductForm product={product} />
     </div>
   )

@@ -19,16 +19,17 @@ export type AdminProduct = {
   in_stock: boolean
   visible: boolean
   position: number
+  specs: Record<string, string> | null
 }
 
 export async function listProducts() {
   await requireAdmin()
-  return query<AdminProduct>("select id,code,name,kind,collection,category,theme,image,in_stock,visible,position from products order by position, id")
+  return query<AdminProduct>("select id,code,name,kind,collection,category,theme,image,in_stock,visible,position,specs from products order by position, id")
 }
 
 export async function getProduct(id: number) {
   await requireAdmin()
-  const rows = await query<AdminProduct>("select id,code,name,kind,collection,category,theme,image,in_stock,visible,position from products where id=$1", [id])
+  const rows = await query<AdminProduct>("select id,code,name,kind,collection,category,theme,image,in_stock,visible,position,specs from products where id=$1", [id])
   return rows[0] ?? null
 }
 
@@ -178,6 +179,12 @@ export async function loadAnalytics(days: number) {
     query<{ status: string; n: number }>(`select status, count(*)::int n from enquiries where ${since.replace("at", "created_at")} group by status`, d),
   ])
 
+  const recent = await query<{ id: number; reference: string; business_name: string; status: string; created_at: string; pieces: number }>(
+    `select e.id, e.reference, e.business_name, e.status, e.created_at,
+            (select coalesce(sum(i.qty),0)::int from enquiry_items i where i.enquiry_id = e.id) as pieces
+     from enquiries e order by e.created_at desc limit 5`,
+  )
+
   const [totals] = await Promise.all([
     query<{ buyers: number; products: number; hidden: number; out: number; enquiries: number }>(
       `select (select count(*) from buyers)::int buyers, (select count(*) from products where visible)::int products,
@@ -204,6 +211,7 @@ export async function loadAnalytics(days: number) {
     referrers,
     requested,
     statuses,
+    recent,
     totals: totals[0],
   }
 }

@@ -306,3 +306,23 @@ img,
 video {
   filter: grayscale(1);
 }
+
+/* The admin panel is dark on screen, but quotations print on white paper */
+@media print {
+  .admin-root,
+  .admin-root * {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #ccc !important;
+  }
+}
+
+/* Admin sign-in field: the side gauge bars scan up and down */
+@keyframes neuro-scan {
+  0% { transform: translateY(30px); }
+  50% { transform: translateY(-1px); }
+  100% { transform: translateY(30px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-s] { animation: none !important; }
+}

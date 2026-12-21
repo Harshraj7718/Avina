@@ -5,7 +5,7 @@ import Image from "next/image"
 import { AnimatePresence, motion } from "motion/react"
 import { Check, Expand, Plus } from "lucide-react"
 
-import { productImage, productSpecs, type Product } from "@/data/home"
+import { productImage, specsFor, type Product } from "@/data/home"
 import { useEnquiry } from "@/components/enquiry/enquiry-provider"
 import { flyToCart } from "@/lib/fly-to-cart"
 import { cn } from "@/lib/utils"
@@ -76,7 +76,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
         </p>
         <h3 className="font-lys text-lg text-navy">{product.name}</h3>
         <dl className="mt-2 w-full max-w-[17rem] border-t border-navy/10 text-[11px] leading-snug">
-          {productSpecs.map((s) => (
+          {specsFor(product).map((s) => (
             <div key={s.label} className="flex items-baseline justify-between gap-2 border-b border-navy/10 py-1.5">
               <dt className="shrink-0 text-navy/50">{s.label}</dt>
               <dd className="text-right text-navy/85">{s.value}</dd>

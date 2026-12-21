@@ -9,7 +9,7 @@ export default function NewProduct() {
   if (!dbEnabled()) return <NoDb />
   return (
     <div>
-      <h1 className="mb-8 font-display text-3xl font-light">Add a design</h1>
+      <h1 className="[text-shadow:0_0_18px_rgba(201,204,209,0.35)] mb-8 font-display text-4xl font-light">Add a design</h1>
       <ProductForm />
     </div>
   )

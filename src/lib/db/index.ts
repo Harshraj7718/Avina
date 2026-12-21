@@ -83,12 +83,39 @@ create table if not exists events (
 create index if not exists events_at_idx on events (at);
 create index if not exists events_type_idx on events (type, at);
 create index if not exists enquiry_items_enquiry_idx on enquiry_items (enquiry_id);
+alter table products enable row level security;
+alter table buyers enable row level security;
+alter table enquiries enable row level security;
+alter table enquiry_items enable row level security;
+alter table events enable row level security;
+alter table buyers add column if not exists auth_user_id uuid unique;
+alter table buyers add column if not exists approved boolean not null default false; -- no longer used
+alter table products add column if not exists specs jsonb;
 `
 
 async function connect(): Promise<Client> {
   if (process.env.DATABASE_URL) {
     const { Pool } = await import("pg")
-    const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 3 })
+    // Parse the URL ourselves so a password containing "@" or "#" still works (split on the LAST "@").
+    const m = process.env.DATABASE_URL.trim().match(/^postgres(?:ql)?:\/\/([^:/]+):(.*)@([^@/:]+):(\d+)\/([^?]+)/)
+    if (!m) throw new Error("DATABASE_URL is not a valid PostgreSQL connection string")
+    const local = ["localhost", "127.0.0.1"].includes(m[3])
+    const decode = (v: string) => {
+      try {
+        return decodeURIComponent(v)
+      } catch {
+        return v
+      }
+    }
+    const pool = new Pool({
+      user: decode(m[1]),
+      password: decode(m[2]),
+      host: m[3],
+      port: Number(m[4]),
+      database: m[5],
+      ssl: local ? undefined : { rejectUnauthorized: false },
+      max: 3,
+    })
     return {
       query: async (sql, params) => (await pool.query(sql, params as unknown[])).rows,
       exec: async (sql) => void (await pool.query(sql)),

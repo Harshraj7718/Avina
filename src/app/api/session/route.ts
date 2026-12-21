@@ -1,10 +1,12 @@
-import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
 
-import { ACCESS_COOKIE, verifyAccess } from "@/lib/access"
+import { getBuyer } from "@/lib/buyer"
 
 /** Who is signed in (if anyone)? Read by the client so pages can stay static. */
 export async function GET() {
-  const profile = await verifyAccess((await cookies()).get(ACCESS_COOKIE)?.value)
-  return NextResponse.json({ account: profile }, { headers: { "Cache-Control": "no-store" } })
+  const buyer = await getBuyer().catch(() => null)
+  const account = buyer
+    ? { name: buyer.name, businessName: buyer.businessName, gstin: buyer.gstin, phone: buyer.phone, email: buyer.email, city: buyer.city, businessType: buyer.businessType }
+    : null
+  return NextResponse.json({ account }, { headers: { "Cache-Control": "no-store" } })
 }

@@ -74,14 +74,21 @@ export const sectionCopy = {
 
 
 
-/** Details shown on every design. TODO: replace the flat 2 g with each design's real weight. */
-export const productSpecs = [
-  { label: "Purity", value: "925 Sterling Silver" },
-  { label: "Weight", value: "2 g" },
-  { label: "Diamonds", value: "CZ (cubic zirconia)" },
-  { label: "Finish", value: "Rhodium plated" },
-  { label: "Origin", value: "Made in India" },
+/** Details shown on every design. Each design can override them in the admin panel. */
+export const specFields = [
+  { key: "purity", label: "Purity", value: "925 Sterling Silver" },
+  { key: "weight", label: "Weight", value: "2 g" },
+  { key: "diamonds", label: "Diamonds", value: "CZ (cubic zirconia)" },
+  { key: "finish", label: "Finish", value: "Rhodium plated" },
+  { key: "origin", label: "Origin", value: "Made in India" },
 ] as const
+
+export type SpecKey = (typeof specFields)[number]["key"]
+export type ProductSpecs = Partial<Record<SpecKey, string>>
+
+/** The details to show for one design: its own values, falling back to the defaults. */
+export const specsFor = (p: { specs?: ProductSpecs | null }) =>
+  specFields.map((f) => ({ label: f.label, value: p.specs?.[f.key]?.trim() || f.value }))
 
 /** Real AVINA 925 designs, from the trade catalogue PDFs (earrings: HSER001–012, rings: HSR001–016). */
 export type Product = {
@@ -97,6 +104,8 @@ export type Product = {
   image: string
   /** Stock flag set in the admin panel; undefined means in stock. */
   inStock?: boolean
+  /** Per-design details edited in the admin panel; missing values fall back to the defaults. */
+  specs?: ProductSpecs | null
 }
 
 /** Local product photos are served as-is; remote (Unsplash) images get size params. */
@@ -228,8 +237,8 @@ export const capabilities = [
 
 export const partnerSteps = [
   { title: "Register", text: "Share your store and GST details." },
-  { title: "Get approved", text: "Unlock trade pricing within 24 hours." },
-  { title: "Enquire & reorder", text: "Send enquiries for any mix of designs; we quote within a day." },
+  { title: "Send an enquiry", text: "Add any mix of designs to your cart and send it." },
+  { title: "Get your quotation", text: "Trade prices and lead times within one working day." },
 ]
 
 export const partnerImage = {

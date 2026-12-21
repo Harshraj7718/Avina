@@ -15,6 +15,7 @@ import {
   Marcellus,
   Mrs_Saint_Delafield,
   Prata,
+  Space_Mono,
 } from "next/font/google"
 import "./globals.css"
 
@@ -69,6 +70,9 @@ const greatVibes = Great_Vibes({ variable: "--ff-fleur", subsets: ["latin"], wei
 // 14 Blush — handwritten script · season film accent
 const delafield = Mrs_Saint_Delafield({ variable: "--ff-blush", subsets: ["latin"], weight: "400", display: "swap", preload: false })
 
+// Technical mono used by the admin sign-in field (only downloaded where it is used)
+const spaceMono = Space_Mono({ variable: "--ff-spacemono", subsets: ["latin"], weight: "400", display: "swap", preload: false })
+
 const fontVariables = [
   jost.variable, // 05 Aura — clean sans · body, buttons, labels
   cormorant.variable, // 01 Lumière — modern serif · section headings
@@ -82,6 +86,7 @@ const fontVariables = [
   allura.variable,
   greatVibes.variable,
   delafield.variable,
+  spaceMono.variable,
 ].join(" ")
 
 export const metadata: Metadata = {

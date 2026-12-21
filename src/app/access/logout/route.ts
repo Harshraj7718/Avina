@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server"
 
-import { ACCESS_COOKIE } from "@/lib/access"
+import { authConfigured, supabaseServer } from "@/lib/supabase/server"
 
 export async function GET(request: Request) {
-  const res = NextResponse.redirect(new URL("/", request.url))
-  res.cookies.delete(ACCESS_COOKIE)
-  return res
+  if (authConfigured()) {
+    const supabase = await supabaseServer()
+    await supabase.auth.signOut()
+  }
+  return NextResponse.redirect(new URL("/", request.url))
 }

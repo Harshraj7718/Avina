@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -10,10 +11,9 @@ import { ArrowRight, Check, ClipboardList, Loader2, Minus, Plus, Trash2, X } fro
 import { submitEnquiry } from "@/app/actions"
 import { productImage } from "@/data/home"
 import { StockBadge } from "@/components/home/stock-badge"
-import { AccessForm } from "@/components/access/access-form"
 import { WhatsAppIcon } from "@/components/footer/social-icons"
 import { siteConfig } from "@/config/site"
-import { businessTypes, enquirySchema, requirementTypes, type EnquiryInput } from "@/lib/validation"
+import { enquirySchema, requirementTypes, type EnquiryInput } from "@/lib/validation"
 import { cn } from "@/lib/utils"
 import { useEnquiry, type EnquiryLine } from "./enquiry-provider"
 
@@ -32,7 +32,7 @@ function whatsappLink(items: EnquiryLine[], reference?: string) {
 type FormValues = Omit<EnquiryInput, "items">
 
 export function EnquiryDrawer() {
-  const { items, isOpen, close, remove, setQty, clear, account, refreshAccount } = useEnquiry()
+  const { items, isOpen, close, remove, setQty, clear, account } = useEnquiry()
   const [reference, setReference] = useState<string | null>(null)
   const [sentItems, setSentItems] = useState<EnquiryLine[]>([])
   const [serverError, setServerError] = useState<string | null>(null)
@@ -44,11 +44,11 @@ export function EnquiryDrawer() {
     defaultValues: {
       name: account?.name ?? "",
       businessName: account?.businessName ?? "",
-      phone: "",
-      email: "",
-      city: "",
+      phone: account?.phone ?? "",
+      email: account?.email ?? "",
+      city: account?.city ?? "",
       gstin: account?.gstin ?? "",
-      businessType: undefined,
+      businessType: account?.businessType as FormValues["businessType"],
       requirement: items.length ? "Ready stock (listed designs)" : undefined,
       message: "",
       website: "",
@@ -58,15 +58,16 @@ export function EnquiryDrawer() {
   const errors = formState.errors
 
   // Prefill the buyer's details once the account is known
-  const accountName = account?.name
-  const accountBusiness = account?.businessName
-  const accountGstin = account?.gstin
   useEffect(() => {
-    if (!accountName) return
-    form.setValue("name", accountName)
-    form.setValue("businessName", accountBusiness ?? "")
-    form.setValue("gstin", accountGstin ?? "")
-  }, [accountName, accountBusiness, accountGstin, form])
+    if (!account) return
+    form.setValue("name", account.name)
+    form.setValue("businessName", account.businessName)
+    form.setValue("gstin", account.gstin)
+    form.setValue("phone", account.phone)
+    form.setValue("email", account.email)
+    form.setValue("city", account.city)
+    form.setValue("businessType", account.businessType as FormValues["businessType"])
+  }, [account, form])
 
   // Esc to close, lock page scroll, focus the close button
   useEffect(() => {
@@ -207,14 +208,21 @@ export function EnquiryDrawer() {
                   </section>
 
                   {account === null ? (
-                    <section aria-label="Create your buyer account" className="px-6 py-7 md:px-8">
+                    <section aria-label="Sign in to send this enquiry" className="px-6 py-7 md:px-8">
                       <p className="text-[10px] tracking-[0.3em] text-navy/55 uppercase">One more step</p>
-                      <h3 className="mt-2 font-display text-2xl font-light">Create your buyer account to send this enquiry</h3>
+                      <h3 className="mt-2 font-display text-2xl font-light">Sign in to send this enquiry</h3>
                       <p className="mt-3 text-sm leading-relaxed text-navy/65">
-                        Browsing is open to everyone. To request a quotation we need your business profile and GSTIN — your list
-                        above is saved and will be waiting.
+                        Browsing is open to everyone. To request a quotation you need a buyer account with your business profile and
+                        GSTIN. Your list above is saved and will be waiting.
                       </p>
-                      <AccessForm onSuccess={refreshAccount} />
+                      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                        <Link href="/access?mode=signin" onClick={close} className="inline-flex h-[52px] flex-1 items-center justify-center bg-navy px-6 text-[11px] tracking-[0.22em] text-ivory uppercase">
+                          Sign in
+                        </Link>
+                        <Link href="/access" onClick={close} className="inline-flex h-[52px] flex-1 items-center justify-center border border-navy/25 px-6 text-[11px] tracking-[0.22em] uppercase hover:border-navy">
+                          Create account
+                        </Link>
+                      </div>
                     </section>
                   ) : account === undefined ? (
                     <p className="px-6 py-10 text-sm text-navy/50 md:px-8">Checking your account…</p>
@@ -228,34 +236,16 @@ export function EnquiryDrawer() {
                     </p>
 
                     <div className="grid gap-5 sm:grid-cols-2">
-                      <Field label="Your name" error={errors.name?.message}>
-                        <input {...register("name")} autoComplete="name" className={inputCls} />
-                      </Field>
-                      <Field label="Business / store name" error={errors.businessName?.message}>
-                        <input {...register("businessName")} autoComplete="organization" className={inputCls} />
-                      </Field>
-                      <Field label="Mobile (WhatsApp)" error={errors.phone?.message}>
-                        <input {...register("phone")} type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" className={inputCls} />
-                      </Field>
-                      <Field label="Email (optional)" error={errors.email?.message}>
-                        <input {...register("email")} type="email" autoComplete="email" className={inputCls} />
-                      </Field>
-                      <Field label="City" error={errors.city?.message}>
-                        <input {...register("city")} autoComplete="address-level2" className={inputCls} />
-                      </Field>
-                      <Field label="GSTIN (optional)" error={errors.gstin?.message}>
-                        <input {...register("gstin")} autoCapitalize="characters" maxLength={15} className={cn(inputCls, "uppercase")} />
-                      </Field>
-                      <Field label="Business type" error={errors.businessType?.message}>
-                        <select {...register("businessType")} defaultValue="" className={inputCls}>
-                          <option value="" disabled>
-                            Select…
-                          </option>
-                          {businessTypes.map((b) => (
-                            <option key={b}>{b}</option>
-                          ))}
-                        </select>
-                      </Field>
+                      <div className="border border-navy/15 bg-white p-4 text-sm sm:col-span-2">
+                        <p className="text-[10px] tracking-[0.26em] text-navy/50 uppercase">Sending as</p>
+                        <p className="mt-1 font-medium">{account.businessName}</p>
+                        <p className="text-navy/65">
+                          {account.name} · {account.phone} · {account.email}
+                        </p>
+                        <p className="text-navy/65">
+                          {account.city} · GSTIN {account.gstin}
+                        </p>
+                      </div>
                       <Field label="I'm looking for" error={errors.requirement?.message}>
                         <select {...register("requirement")} className={inputCls}>
                           <option value="" disabled>

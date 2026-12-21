@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 
 import { AvinaLogo } from "@/components/brand/avina-logo"
 import { AccessPanel } from "@/components/access/access-panel"
@@ -52,9 +53,11 @@ export default function AccessPage() {
             Your buyer account
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-navy/65">
-            A valid GSTIN is required. Your details stay with our trade desk and are used only for quotations and account setup. Already registered on this device? You are signed in automatically.
+            A valid GSTIN is required. Your details stay with our trade desk and are used only for quotations and account setup. Already have an account? Use the Sign in tab.
           </p>
-          <AccessPanel />
+          <Suspense fallback={<p className="mt-9 text-sm text-navy/50">Loading…</p>}>
+            <AccessPanel />
+          </Suspense>
         </div>
       </section>
     </main>

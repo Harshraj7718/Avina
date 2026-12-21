@@ -78,9 +78,16 @@ export const accessSchema = z.object({
   email: z.email({ error: "Please enter a valid business email." }),
   city: z.string().trim().min(2, { error: "Please enter your city." }),
   businessType: z.enum(businessTypes, { error: "Please choose your business type." }),
+  password: z.string().min(8, { error: "Use at least 8 characters." }).max(72, { error: "Use at most 72 characters." }),
+  confirmPassword: z.string(),
   consent: z.literal(true, { error: "Please confirm to continue." }),
   /** Honeypot */
   website: z.string().max(0).optional(),
+}).refine((d) => d.password === d.confirmPassword, { path: ["confirmPassword"], error: "Passwords do not match." })
+
+export const signInSchema = z.object({
+  email: z.email({ error: "Please enter your email." }),
+  password: z.string().min(1, { error: "Please enter your password." }),
 })
 
 export type AccessInput = z.infer<typeof accessSchema>

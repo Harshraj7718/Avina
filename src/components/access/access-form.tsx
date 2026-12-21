@@ -1,22 +1,23 @@
 "use client"
 
 import { useState, useTransition } from "react"
-import { useRouter } from "next/navigation"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { ArrowRight, FileCheck2, Loader2 } from "lucide-react"
 
-import { registerRetailer } from "@/app/actions"
+import { registerRetailer } from "@/app/access/actions"
+import { useEnquiry } from "@/components/enquiry/enquiry-provider"
 import { accessSchema, businessTypes, CARD_MAX_BYTES, CARD_TYPES, type AccessInput } from "@/lib/validation"
 import { cn } from "@/lib/utils"
 
 const inputCls =
   "w-full border-0 border-b border-navy/25 bg-transparent px-0 pt-1 pb-2.5 text-[15px] text-navy outline-none transition-colors placeholder:text-navy/30 focus:border-navy"
 
-export function AccessForm({ onSuccess }: { onSuccess?: () => void }) {
-  const router = useRouter()
+export function AccessForm() {
+  const { refreshAccount } = useEnquiry()
   const [pending, startTransition] = useTransition()
   const [serverError, setServerError] = useState<string | null>(null)
+  const [done, setDone] = useState<string | null>(null)
   const [card, setCard] = useState<File | null>(null)
   const [cardError, setCardError] = useState<string | null>(null)
 
@@ -41,7 +42,7 @@ export function AccessForm({ onSuccess }: { onSuccess?: () => void }) {
     if (cardError) return
     setServerError(null)
     const fd = new FormData()
-    for (const k of ["name", "businessName", "gstin", "phone", "email", "city", "businessType", "website"] as const) {
+    for (const k of ["name", "businessName", "gstin", "phone", "email", "city", "businessType", "password", "confirmPassword", "website"] as const) {
       fd.set(k, String(v[k] ?? ""))
     }
     fd.set("consent", String(v.consent))
@@ -49,13 +50,24 @@ export function AccessForm({ onSuccess }: { onSuccess?: () => void }) {
     startTransition(async () => {
       const res = await registerRetailer(fd)
       if (res.ok) {
-        if (onSuccess) onSuccess()
-        else {
-          router.replace("/")
-          router.refresh()
-        }
-      } else setServerError(res.error)
+        if (res.message === "signed-in") await refreshAccount() // the page then shows the signed-in card
+        else setDone(v.email)
+      }
+      else setServerError(res.error)
     })
+  }
+
+  if (done) {
+    return (
+      <div role="status" className="mt-9 border border-navy/15 bg-white p-8">
+        <p className="text-[10px] tracking-[0.28em] text-navy/50 uppercase">One last step</p>
+        <h3 className="mt-2 font-display text-2xl font-light">Check your email</h3>
+        <p className="mt-3 text-sm leading-relaxed text-navy/65">
+          We sent a confirmation link to <strong className="font-medium text-navy">{done}</strong>. Open it on this device to confirm your
+          address. After that you can add designs to your cart and send enquiries straight away.
+        </p>
+      </div>
+    )
   }
 
   return (
@@ -89,6 +101,12 @@ export function AccessForm({ onSuccess }: { onSuccess?: () => void }) {
         <Field label="City" error={errors.city?.message}>
           <input {...register("city")} autoComplete="address-level2" className={inputCls} />
         </Field>
+        <Field label="Password" error={errors.password?.message}>
+          <input {...register("password")} type="password" autoComplete="new-password" placeholder="At least 8 characters" className={inputCls} />
+        </Field>
+        <Field label="Confirm password" error={errors.confirmPassword?.message}>
+          <input {...register("confirmPassword")} type="password" autoComplete="new-password" className={inputCls} />
+        </Field>
         <Field label="Business / visiting card (optional)" error={cardError ?? undefined}>
           <label className="flex cursor-pointer items-center gap-3 border-b border-navy/25 pt-1 pb-2.5 text-[15px] text-navy/60 transition-colors hover:border-navy">
             <FileCheck2 className="size-4 shrink-0" strokeWidth={1.3} />
@@ -107,7 +125,7 @@ export function AccessForm({ onSuccess }: { onSuccess?: () => void }) {
       </label>
       {errors.consent && <p className="-mt-3 text-xs text-red-700">{errors.consent.message}</p>}
       <p className="-mt-2 text-xs leading-relaxed text-navy/55">
-        Creating an account sets one essential cookie that keeps you signed in on this device for 90 days.
+        Signing in sets essential cookies that keep you signed in on this device.
       </p>
 
       {serverError && (
@@ -124,7 +142,7 @@ export function AccessForm({ onSuccess }: { onSuccess?: () => void }) {
         <span className="absolute inset-0 origin-bottom scale-y-0 bg-navy-deep transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover/b:scale-y-100" />
         <span className="relative flex items-center gap-3">
           {pending && <Loader2 className="size-4 animate-spin" />}
-          {pending ? "Creating profile…" : "Create account"}
+          {pending ? "Creating account…" : "Create account"}
           {!pending && <ArrowRight className="size-4" strokeWidth={1.3} />}
         </span>
       </button>

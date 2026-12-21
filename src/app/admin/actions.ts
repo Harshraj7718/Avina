@@ -8,20 +8,22 @@ import { z } from "zod"
 import { ADMIN_COOKIE, ADMIN_MAX_AGE, signAdmin } from "@/lib/access"
 import { requireAdmin } from "@/lib/admin-auth"
 import { query } from "@/lib/db"
+import { specFields } from "@/data/home"
 import { saveProductImage } from "@/lib/uploads"
 
 const sha256 = async (s: string) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))
 
-export async function adminLogin(_prev: { error?: string } | undefined, formData: FormData): Promise<{ error?: string }> {
+/** Checks the admin password and starts the admin session. Returns an error message instead of redirecting, so the sign-in card can show it. */
+export async function adminLoginPassword(password: string): Promise<{ ok: true } | { ok: false; error: string }> {
   const expected = process.env.ADMIN_PASSWORD
-  if (!expected) return { error: "The admin panel is not enabled yet (ADMIN_PASSWORD is not set)." }
+  if (!expected) return { ok: false, error: "The admin panel is not enabled yet (ADMIN_PASSWORD is not set)." }
 
-  const [a, b] = await Promise.all([sha256(String(formData.get("password") ?? "")), sha256(expected)])
+  const [a, b] = await Promise.all([sha256(String(password ?? "")), sha256(expected)])
   let diff = 0
   for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i]
   if (diff !== 0) {
     await new Promise((r) => setTimeout(r, 900)) // slows down password guessing
-    return { error: "Incorrect password." }
+    return { ok: false, error: "That password is not right." }
   }
 
   ;(await cookies()).set(ADMIN_COOKIE, await signAdmin(), {
@@ -31,7 +33,7 @@ export async function adminLogin(_prev: { error?: string } | undefined, formData
     path: "/admin",
     maxAge: ADMIN_MAX_AGE,
   })
-  redirect("/admin")
+  return { ok: true }
 }
 
 export async function adminLogout() {
@@ -60,6 +62,13 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
   const parsed = productSchema.safeParse(Object.fromEntries(["code", "name", "kind", "collection", "category", "theme"].map((k) => [k, formData.get(k) ?? ""])))
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Please check the form." }
   const p = parsed.data
+  // Only values that differ from the shop-wide defaults are stored
+  const specs: Record<string, string> = {}
+  for (const f of specFields) {
+    const v = String(formData.get(`spec_${f.key}`) ?? "").trim().slice(0, 80)
+    if (v && v !== f.value) specs[f.key] = v
+  }
+  const specsJson = Object.keys(specs).length ? JSON.stringify(specs) : null
   const inStock = formData.get("in_stock") === "on"
   const visible = formData.get("visible") === "on"
 
@@ -75,14 +84,14 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
   try {
     if (id) {
       await query(
-        `update products set code=$1,name=$2,kind=$3,collection=$4,category=$5,theme=$6,image=$7,in_stock=$8,visible=$9,updated_at=now() where id=$10`,
-        [p.code, p.name, p.kind, p.collection, p.category, p.theme || null, image, inStock, visible, id],
+        `update products set code=$1,name=$2,kind=$3,collection=$4,category=$5,theme=$6,image=$7,in_stock=$8,visible=$9,specs=$10,updated_at=now() where id=$11`,
+        [p.code, p.name, p.kind, p.collection, p.category, p.theme || null, image, inStock, visible, specsJson, id],
       )
     } else {
       await query(
-        `insert into products (code,name,kind,collection,category,theme,image,in_stock,visible,position)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,(select coalesce(max(position),0)+1 from products))`,
-        [p.code, p.name, p.kind, p.collection, p.category, p.theme || null, image, inStock, visible],
+        `insert into products (code,name,kind,collection,category,theme,image,in_stock,visible,specs,position)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,(select coalesce(max(position),0)+1 from products))`,
+        [p.code, p.name, p.kind, p.collection, p.category, p.theme || null, image, inStock, visible, specsJson],
       )
     }
   } catch (e) {
